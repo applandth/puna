@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- A: ปูนาใส่แว่น หน้าตรง ชูก้าม -->
+  <rect width="108" height="108" rx="24" fill="#2F7D5B"/>
+  <g stroke="#7A3E14" stroke-linecap="round">
+    <path d="M33 60 L25 49" stroke="#E8924A" stroke-width="6"/><path d="M75 60 L83 49" stroke="#E8924A" stroke-width="6"/>
+    <path d="M32 68 L21 72 M33 73 L23 80 M37 77 L29 86" stroke-width="4" fill="none"/>
+    <path d="M76 68 L87 72 M75 73 L85 80 M71 77 L79 86" stroke-width="4" fill="none"/>
+  </g>
+  <circle cx="23" cy="42" r="9.5" fill="#E8924A" stroke="#7A3E14" stroke-width="2.5"/><path d="M23 41 L31 30 L35 37 Z" fill="#2F7D5B"/>
+  <circle cx="85" cy="42" r="9.5" fill="#E8924A" stroke="#7A3E14" stroke-width="2.5"/><path d="M85 41 L77 30 L73 37 Z" fill="#2F7D5B"/>
+  <ellipse cx="54" cy="66" rx="25" ry="18" fill="#E8924A" stroke="#7A3E14" stroke-width="2.5"/>
+  <path d="M47 50 L45 41 M61 50 L63 41" stroke="#7A3E14" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="44" cy="38" r="5" fill="#fff"/><circle cx="64" cy="38" r="5" fill="#fff"/>
+  <circle cx="45" cy="39" r="2.3" fill="#1B2A22"/><circle cx="63" cy="39" r="2.3" fill="#1B2A22"/>
+  <circle cx="44" cy="38" r="8.5" fill="#fff" fill-opacity=".18" stroke="#1B2A22" stroke-width="3"/>
+  <circle cx="64" cy="38" r="8.5" fill="#fff" fill-opacity=".18" stroke="#1B2A22" stroke-width="3"/>
+  <path d="M52.5 37 Q54 34.5 55.5 37" stroke="#1B2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M48 69 Q54 74 60 69" stroke="#7A3E14" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <circle cx="40" cy="66" r="3" fill="#F26D6D" opacity=".55"/><circle cx="68" cy="66" r="3" fill="#F26D6D" opacity=".55"/>
+</svg>

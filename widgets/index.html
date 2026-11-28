@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วิดเจ็ตปูนา</title>
+<style>
+/* Home-screen simulator for the Puna widgets. Standard widgets are real renders from the Android code;
+   "แต่งเอง" is drawn live by live.js (a port of the same Android layout rules) so it can be tapped and customised. */
+:root{
+  --bg:#F2F5EF; --panel:#FFFFFF; --fg:#1B2A22; --muted:#5E6E64; --line:#DCE3D8; --accent:#2F7D5B; --soft:#DCEDE2; --gold:#7A3E14; --goldsoft:color-mix(in srgb,#E8924A 24%,#fff); color-scheme:light;
+  --cellW:80px; --cellH:96px;
+  font-family:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+/* light only, the app's ปูนา theme (brand colours: tools/brand/brand.json); the ☀️/🌙 buttons switch the widgets, not the page */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:14px}
+h1{font-size:1.35rem;margin:0;font-weight:700;text-align:center;text-wrap:balance}
+.lede{margin:-6px 0 0;color:var(--muted);font-size:.9rem;text-align:center;max-width:560px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* controls: every button keeps the same weight when selected, so nothing shifts */
+.controls{display:grid;gap:8px;justify-items:center;width:100%;max-width:760px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg,.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button,.tabs button{border:0;background:none;border-radius:10px;padding:8px 12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"],.tabs button[aria-pressed="true"]{background:var(--soft);color:var(--accent)}
+.group button[data-group="custom"][aria-pressed="true"]{background:var(--goldsoft);color:var(--gold)}
+.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.tabs::-webkit-scrollbar{display:none}
+.variants{min-height:34px;display:flex;gap:6px;justify-content:center;align-items:center}
+.variants button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.variants button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+.desc{max-width:600px;min-height:3.2em;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
+.desc b{color:var(--fg)}
+
+/* phone on the left, the side panel (settings for "แต่งเอง", notes for the standard ones) on the right */
+.stage{display:grid;grid-template-columns:auto 340px;gap:28px;align-items:start;justify-content:center;width:100%;max-width:820px}
+.phonecol{display:flex;flex-direction:column;align-items:center;gap:10px}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.side{width:100%;max-width:440px}}
+.phone{position:relative;width:calc(5 * var(--cellW) + 24px);border-radius:36px;padding:44px 12px 28px;
+  background:linear-gradient(160deg,#7FA88F 0%,#3F6E5A 45%,#1F3B30 100%);box-shadow:0 18px 50px rgb(0 0 0 / .25),inset 0 0 0 8px #111}
+.phone::before{content:"21:30";position:absolute;top:16px;left:30px;color:#fff;font-size:.8rem;font-weight:600;opacity:.9}
+.phone::after{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#111}
+.phone[data-mode="dark"]{background:linear-gradient(160deg,#2C3E36 0%,#152520 50%,#0A1310 100%)}
+.home{position:relative;width:calc(5 * var(--cellW));height:calc(6 * var(--cellH))}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,var(--cellW));grid-template-rows:repeat(6,var(--cellH));opacity:.35;transition:opacity .2s;pointer-events:none}
+.grid i{border:1px dashed rgb(255 255 255 / .35);border-radius:14px;margin:4px}
+.home.dragging .grid{opacity:1}
+.widget{position:absolute;left:8px;top:8px;touch-action:none}
+.widget img{display:block;width:100%;height:100%;border-radius:24px;user-select:none;-webkit-user-drag:none}
+.widget.card img{box-shadow:0 4px 14px rgb(0 0 0 / .18)}
+.widget.pressed .live{transform-origin:top left;filter:brightness(.92)}
+.live,.lw.live{position:absolute;left:0;top:0;transform-origin:top left;user-select:none;-webkit-user-select:none}
+.ghost{position:absolute;left:8px;top:8px;border:2px solid #fff;border-radius:24px;pointer-events:none;display:none}
+.home.dragging .ghost{display:block}
+.handle{position:absolute;right:-12px;bottom:-12px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--accent);z-index:3;
+  box-shadow:0 2px 8px rgb(0 0 0 / .3);cursor:nwse-resize;touch-action:none;display:grid;place-items:center;color:var(--accent);font-size:14px;padding:0}
+.size{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;text-align:center;min-height:1.4em}
+.size b{color:var(--fg)}
+.nudge{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nudge button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:.85rem}
+.nudge button:disabled{opacity:.4;cursor:default}
+
+/* launcher long-press menu and the ＋ chooser, drawn over the home screen like Android does */
+.menu{position:absolute;z-index:6;background:#fff;color:#1B2A22;border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0 / .35);padding:6px;display:grid;min-width:170px}
+.menu button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-weight:600}
+.menu button:hover{background:#EEF1EC}
+.scrim{position:absolute;inset:0;z-index:5;border-radius:36px;background:rgb(0 0 0 / .45);display:flex;align-items:center;justify-content:center;padding:24px}
+.sheet{background:#FAFBF8;color:#1B2A22;border-radius:24px;padding:18px 8px 10px;width:100%;max-width:340px;max-height:100%;overflow:auto;box-shadow:0 20px 50px rgb(0 0 0 / .4)}
+.phone[data-mode="dark"] .sheet{background:#232B26;color:#E3ECE6}
+.phone[data-mode="dark"] .menu{background:#232B26;color:#E3ECE6}.phone[data-mode="dark"] .menu button:hover{background:#2E3832}
+.sheet h3{margin:0 16px 10px;font-size:1.05rem}
+.sheet button{display:block;width:100%;border:0;background:none;text-align:left;padding:12px 16px;border-radius:12px;font-size:.98rem}
+.sheet button:hover{background:rgb(127 127 127 / .14)}
+.sheet .cancel{text-align:right;color:var(--accent);font-weight:700}
+
+/* the side panel */
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0;max-width:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.card h2{font-size:1rem;margin:0}
+.card p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
+.lab{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:600;color:var(--fg)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;font-size:.62rem;font-weight:700}
+.sw[aria-pressed="true"]{border:3px solid var(--fg)}
+.slots{display:grid;gap:6px}
+.slotrow{display:grid;gap:6px;background:var(--bg);border-radius:12px;padding:6px 6px 8px 10px}
+.slottop{display:flex;align-items:center;gap:4px}
+.slottop span{flex:1;min-width:0;font-size:.9rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slotrow .chip{font-size:.8rem;padding:3px 10px;background:var(--panel)}
+.ib{border:0;background:none;width:30px;height:30px;border-radius:8px;color:var(--fg)}
+.ib:disabled{opacity:.3}
+.ib:hover:not(:disabled){background:var(--soft)}
+.btn{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;font-weight:700}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem}
+.tog input{width:40px;height:22px;accent-color:var(--accent)}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:.74rem;word-break:break-all;background:var(--bg);border-radius:10px;padding:8px 10px;color:var(--fg);min-height:3em}
+.paste{display:flex;gap:6px}.paste input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;font-size:.85rem}
+.hint{font-size:.8rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1B2A22;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:20;max-width:90vw;text-align:center}
+
+/* every size at once */
+.all{display:none;width:100%;max-width:1100px}
+.all.on{display:block}
+.all h2{font-size:1rem;margin:0 0 10px;color:var(--muted);font-weight:600}
+.matrix{display:grid;gap:14px;align-items:start;justify-content:start;overflow-x:auto;padding:12px;border-radius:18px;
+  background:linear-gradient(160deg,#7FA88F 0%,#3F6E5A 45%,#1F3B30 100%)}
+.matrix figure{margin:0;display:grid;gap:4px;justify-items:start}
+.matrix img,.matrix .mini{display:block;border-radius:14px;cursor:pointer;position:relative;overflow:hidden}
+.matrix .mini .live{pointer-events:none}
+.matrix figcaption,.matrix .cap{font-size:.72rem;color:#fff;font-variant-numeric:tabular-nums}
+.matrix .cap{font-size:.75rem;align-self:center;font-weight:600}
+.note{max-width:620px;color:var(--muted);font-size:.8rem;line-height:1.6;text-align:center}
+.note code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.78rem}
+
+/* the live widget itself: sizes are Android dp (1px = 1dp before the cell scale) */
+.lw{position:relative;overflow:hidden;border-radius:20px;font-family:"Noto Sans Thai","Sarabun",Roboto,system-ui,sans-serif;line-height:1.25;color:#1B2A22}
+.lw *{box-sizing:border-box}
+.lw-slots{position:absolute;inset:4px;display:flex;flex-direction:column}
+.lw-line2{display:flex;flex:none}
+.lw-slot{position:relative;overflow:hidden;flex:none}
+.lw-pad{position:absolute;inset:0;display:flex;flex-direction:column}
+.lw-c{display:flex;align-items:center;min-width:0;max-width:100%}
+.lw-c.col{flex-direction:column;align-items:stretch;width:100%}
+.lw-c.col.lw-single{align-items:center;text-align:center}.lw-single>.lw-b{max-width:100%}
+.lw-single{flex-direction:column;align-items:center;text-align:center;width:100%}
+.lw-single .lw-line,.lw-single .lw-b{max-width:100%}
+.lw-wide{width:100%;gap:10px}
+.lw-wcol{flex:1;min-width:0;display:flex;flex-direction:column}
+.lw-row1{display:flex;align-items:center;gap:6px}.lw-row1 .lw-line{flex:1;min-width:0}
+.lw-ringtop{gap:10px;justify-content:center;width:100%}
+.lw-texts{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.lw-texts>*{max-width:100%}
+.lw-ring{position:relative;flex:none}
+.lw-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.lw-ringlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;line-height:1}
+.lw-badge{position:absolute;right:-5px;top:-6px;font-size:11px}
+.lw-b{font-weight:700}
+.lw-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lw-nowrap{white-space:nowrap}
+.lw-clamp{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.lw-head{display:flex;align-items:center;gap:8px;padding:0 3px}
+.lw-head>.lw-mid{flex:1}
+.lw-bar{height:5px;border-radius:3px;margin-top:6px;overflow:hidden}.lw-bar i{display:block;height:100%;border-radius:3px}
+.lw-card{border-radius:12px;position:relative}
+.lw-hrow{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 8px;min-height:46px}
+.lw-mid{flex:1;min-width:0;display:flex;flex-direction:column}
+.lw-right{display:flex;flex-direction:column;align-items:flex-end}
+.lw-edit{width:25px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;z-index:2;cursor:pointer;flex:none}
+.lw-arow{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.lw-chk{width:20px;text-align:center;flex:none;position:relative;z-index:2;cursor:pointer}
+.lw-more{text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-pmain{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.lw-pmain.tall{flex-direction:column;align-items:center;text-align:center}.lw-pmain.tall .lw-texts{align-items:center;flex:none;width:100%}
+.lw-btn{border-radius:10px;padding:6px 12px;margin-top:6px;white-space:nowrap;cursor:pointer;position:relative;z-index:2}
+.lw-tap{position:absolute;top:0;bottom:0;width:50%;cursor:pointer;z-index:1}
+.lw-tap.l{left:0}.lw-tap.r{right:0}
+.lw-add{position:absolute;inset:6px;border:1.5px dashed;border-radius:14px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;line-height:1.3;padding:4px;cursor:pointer}
+.lw-add:hover{background:rgb(127 127 127 / .08)}
+.lw-addsub{font-weight:400;opacity:.85}
+@media (max-width:460px){:root{--cellW:64px;--cellH:78px}.phone{padding:40px 8px 24px;border-radius:28px}.tabs{justify-content:flex-start}.desc{min-height:4.8em}.variants{min-height:46px}.variants .desc{font-size:.85rem;line-height:1.4}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<h1>ตัวอย่างวิดเจ็ต · ปูนา</h1>
+<p class="lede">ลากจุดมุมขวาล่างเพื่อยืด/หด วิดเจ็ตจะดีดเข้าช่องของหน้าโฮม · แบบ “แต่งเอง” ลองแตะ นับ เพิ่ม และปรับแต่งได้จริง</p>
+
+<div class="controls">
+  <div class="row">
+    <div class="seg group" role="group" aria-label="กลุ่มวิดเจ็ต"><button type="button" data-group="std">📱 มาตรฐาน</button><button type="button" data-group="custom">✨ แต่งเอง</button></div>
+    <div class="seg" role="group" aria-label="โหมดสี"><button type="button" data-mode="light">☀️ สว่าง</button><button type="button" data-mode="dark">🌙 มืด</button></div>
+    <div class="seg" role="group" aria-label="มุมมอง"><button type="button" data-view="home">หน้าโฮม</button><button type="button" data-view="all">ทุกขนาด</button></div>
+  </div>
+  <div class="tabs" role="group" aria-label="แบบวิดเจ็ต" id="kinds"></div>
+  <div class="variants" id="variants" role="group" aria-label="ตัวเลือก"></div>
+  <p class="desc" id="desc" aria-live="polite"></p>
+</div>
+
+<div class="stage" id="stage">
+  <div class="phonecol">
+    <div class="phone" id="phone">
+      <div class="home" id="home">
+        <div class="grid" aria-hidden="true" id="grid"></div>
+        <div class="ghost" id="ghost"></div>
+        <div class="widget" id="widget">
+          <img id="img" alt="">
+          <div class="live" id="live"></div>
+          <button type="button" class="handle" id="handle" aria-label="ลากเพื่อปรับขนาด (หรือใช้ลูกศรบนคีย์บอร์ด)">⤡</button>
+        </div>
+      </div>
+      <div class="menu" id="menu" hidden role="menu"><button type="button" data-menu="cfg" role="menuitem">⚙️ ตั้งค่า</button><button type="button" data-menu="close" role="menuitem">✕ ปิด</button></div>
+      <div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+    </div>
+    <div class="size" id="size" aria-live="polite"></div>
+    <div class="nudge" role="group" aria-label="ปรับขนาดทีละช่อง">
+      <button type="button" data-d="-1,0">◀ แคบลง</button><button type="button" data-d="1,0">กว้างขึ้น ▶</button>
+      <button type="button" data-d="0,-1">▲ เตี้ยลง</button><button type="button" data-d="0,1">สูงขึ้น ▼</button>
+    </div>
+  </div>
+  <aside class="side" id="side" aria-label="ตั้งค่าวิดเจ็ต"></aside>
+</div>
+
+<section class="all" id="all" aria-label="ทุกขนาด">
+  <h2 id="allTitle"></h2>
+  <div class="matrix" id="matrix"></div>
+</section>
+
+<p class="note">วิดเจ็ตมาตรฐานเป็นภาพจริงจากโค้ดวิดเจ็ต (<code>WidgetUi</code>) บน emulator Android 15 · “แต่งเอง” วาดสดบนเว็บด้วยกติกาจัดวางชุดเดียวกับในแอป จึงอาจต่างจากมือถือเล็กน้อย
+ตารางหน้าโฮมจำลองใช้ช่องละ 80×96 dp — มือถือจริงแต่ละรุ่นขนาดช่องต่างกันเล็กน้อย · ข้อมูลทั้งหมดเป็นตัวอย่าง</p>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="live.js"></script>
+<script>
+const SHOW_D={cal:'hpm',habit:'nc'}; // what a piece shows by default
+// files: img/<file>_<cols>x<rows>_<light|dark>.webp ; w = 80c−16, h = 96r−16 dp
+const P=(o)=>Object.assign(LIVE.DEFAULTS(),o);
+const S=(t,id,cols)=>Object.assign({t},id?{id}:{},cols?{cols}:{}); // cols: width in home-screen columns
+const KINDS=[
+  {id:'list',group:'std',name:'นิสัยวันนี้',icon:'📋',min:[2,1],start:[4,3],files:[['HabitWidget']],
+    desc:'รายการนิสัยวันนี้ แตะ<b>ครึ่งขวา</b>ของแถวเพื่อเพิ่ม <b>ครึ่งซ้าย</b>เพื่อลด ยิ่งสูงยิ่งเห็นหลายนิสัย'},
+  {id:'summary',group:'std',name:'สรุปวันนี้',icon:'⭕',min:[1,1],start:[3,2],files:[['SummaryWidget']],
+    desc:'วงความคืบหน้าพร้อมข้อความ ขยายแล้วมีรายการนิสัย ตารางถัดไป ประจำเดือน และความถี่เพิ่มเข้ามา'},
+  {id:'single',group:'std',name:'นิสัยเดียว',icon:'💧',min:[1,1],start:[2,2],files:[['SingleHabitWidget','1 นิสัย'],['SingleHabitWidget-multi','3 นิสัย',[2,1]]],
+    desc:'ตัวนับนิสัยเดียว เลือกได้หลายนิสัย วิดเจ็ตกว้างเท่าไรก็เรียงเป็น<b>คอลัมน์ช่องละนิสัย</b>'},
+  {id:'agenda',group:'std',name:'ตาราง',icon:'🗓️',min:[2,1],start:[4,2],files:[['AgendaWidget']],
+    desc:'งาน กิจกรรม และนัดหมายวันนี้กับวันถัดไป แตะ ☐ เพื่อติ๊กงานว่าเสร็จ'},
+  {id:'heat',group:'std',name:'ความถี่',icon:'🟩',min:[2,1],start:[4,2],files:[['HeatWidget']],
+    desc:'ช่องสีย้อนหลัง ยิ่งเข้มยิ่งทำได้มาก เลือกได้ว่ารวมทุกนิสัยหรือทีละนิสัย'},
+  {id:'period',group:'std',name:'ประจำเดือน',icon:'🩸',min:[1,1],start:[2,2],files:[['PeriodWidget']],
+    desc:'นับวันถึงรอบถัดไป กด “มาวันนี้” บันทึกได้จากหน้าโฮม ขยายแล้วมีปฏิทินรอบเดือน'},
+  {id:'calendar',group:'std',name:'ปฏิทิน',icon:'📅',min:[2,1],start:[3,3],files:[['CalendarWidget']],
+    desc:'ปฏิทินเดือนนี้ สีของวันบอกว่าทำนิสัยได้แค่ไหน จุดคือวันที่มีงาน/นัดหมาย แถบใต้วันคือประจำเดือน เลือกได้ว่าจะโชว์อะไร'},
+  {id:'c-start',group:'custom',name:'เริ่มต้น',icon:'✨',min:[2,1],start:[4,4],live:P({}),
+    desc:'ทุกชิ้นแยกกันแบบ lego: วง · ข้อความ · รายการนิสัย ที่ว่างเป็น<b>กล่อง ＋</b> แตะแล้วเลือกใส่ได้เลย · แตะครึ่งขวา/ซ้ายของนิสัยเพื่อนับ · <b>กดค้าง</b>ที่วิดเจ็ตเพื่อตั้งค่า'},
+  {id:'c-duo',group:'custom',name:'หลายนิสัย + ความถี่',icon:'👯',min:[2,1],start:[4,4],live:P({slots:[S('habit','a',1),S('habit','d',1),S('habit','f',1),S('habit','g',1),S('streak','a',2),S('streak','d',2),S('heat')]}),
+    desc:'นิสัย 4 ชิ้น กว้างชิ้นละ 1 ช่อง เรียงในแถวเดียว ใต้ลงมาเป็น 🔥 สถิติต่อเนื่อง 2 ชิ้น และตารางความถี่รวม · ทุกชิ้นแยกกัน ลบ ย้าย หรือเปลี่ยนความกว้างได้อิสระ'},
+  {id:'c-health',group:'custom',name:'สุขภาพ',icon:'🩸',min:[2,1],start:[4,5],live:P({accent:'#C2416B',slots:[S('period',0,2),S('habit','a',2),Object.assign(S('cal'),{show:'m'}),S('heat','a')]}),
+    desc:'ประจำเดือนคู่กับดื่มน้ำ ปฏิทินที่เลือกโชว์แค่ประจำเดือน และความถี่ของการดื่มน้ำ สีหลักชมพู · ลองกด “มาวันนี้”'},
+  {id:'c-cal',group:'custom',name:'ปฏิทิน + วันนี้',icon:'📅',min:[2,1],start:[4,5],live:P({accent:'#1F6FB2',slots:[Object.assign(S('ring',0,1),{rows:1}),Object.assign(S('cheer',0,3),{rows:1}),S('cal'),S('habit','a',2),S('habit','d',2)]}),
+    desc:'วงความคืบหน้าตั้งสูง <b>1 แถว</b> ปฏิทินขยายตามที่เหลือ และสองนิสัยด้านล่าง ลองเปลี่ยน “↕ สูง” ของแต่ละส่วน หรือเลือกว่าปฏิทินจะโชว์อะไร'},
+  {id:'c-clear',group:'custom',name:'โปร่งใส',icon:'🫧',min:[2,1],start:[4,4],clear:true,live:P({bg:0,ink:'light',add:false,slots:[S('ring',0,1),S('cheer',0,3),S('habit','a',2),S('habit','f',2),S('plan')]}),
+    desc:'พื้นหลังโปร่งใส ตัวอักษรขาว ลอยบนวอลเปเปอร์ ปิดกล่อง ＋ ไว้ ส่วนที่มีจึงขยายเต็ม'},
+];
+const GROUP_NOTE={std:'พร้อมใช้ เปลี่ยนสีหลักและโหมดสว่าง/มืดได้',custom:'จัดวางเองทั้งหมด ลองแตะ นับ และปรับแต่งได้เลย'};
+const ACCENTS=['#2F7D5B','#1F6FB2','#0E8A8A','#6A4FC2','#C2416B','#E0457B','#C8591E','#E8924A','#222222'];
+const SLOT_NAMES={habit:'💧 นิสัยเดียว (แตะเพิ่ม/ลด)',streak:'🔥 สถิติต่อเนื่องของนิสัย',habits:'📋 รายการนิสัยวันนี้',ring:'⭕ วงความคืบหน้า',cheer:'💬 ข้อความให้กำลังใจ',heat:'🟩 ตารางความถี่',plan:'🗓️ ตาราง งาน/นัดหมาย',period:'🩸 ประจำเดือน',cal:'📅 ปฏิทิน'};
+const MAX=[5,6], CW=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cellW')), CH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cellH'));
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem('wp3-'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('wp3-'+k,v)}catch(e){}}};
+let kind=KINDS.find(k=>k.id===store.get('kind'))||KINDS[0];
+let mode=store.get('mode')||'light';
+let view='home';
+const variant={}; KINDS.forEach(k=>variant[k.id]=0);
+const sizes={}; KINDS.forEach(k=>sizes[k.id]=(store.get('size-'+k.id)||k.start.join('x')).split('x').map(Number));
+// each custom example keeps the viewer's own edits (in this browser only)
+const cfgs={}; KINDS.filter(k=>k.live).forEach(k=>{let c=null;try{c=JSON.parse(store.get('cfg-'+k.id))}catch(e){} cfgs[k.id]=c&&Array.isArray(c.slots)?Object.assign(LIVE.DEFAULTS(),c):JSON.parse(JSON.stringify(k.live))});
+const saveCfg=()=>store.set('cfg-'+kind.id,JSON.stringify(cfgs[kind.id]));
+const file=k=>k.files[variant[k.id]][0];
+const src=(k,c,r,m)=>`img/${file(k)}_${c}x${r}_${m}.webp`;
+const dp=(c,r)=>[c*80-16,r*96-16];
+const minOf=k=>(k.files&&k.files[variant[k.id]][2])||k.min, maxOf=k=>k.max||MAX;
+const clamp=(k,c,r)=>[Math.min(maxOf(k)[0],Math.max(minOf(k)[0],c)),Math.min(maxOf(k)[1],Math.max(minOf(k)[1],r))];
+const lastOf={std:KINDS.find(k=>k.group==='std'),custom:KINDS.find(k=>k.group==='custom')}; lastOf[kind.group]=kind;
+let code='', toastT=0;
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,2600)}
+
+$('grid').innerHTML='<i></i>'.repeat(30);
+
+function place(c,r,el){ // a widget of c×r cells, drawn at the simulator's cell size
+  const s=CW()/80; el.style.width=(c*CW()-16*s)+'px'; el.style.height=(r*CH()-16*s)+'px';
+}
+function drawLive(){
+  const [c,r]=sizes[kind.id],[w,h]=dp(c,r);
+  LIVE.render($('live'),w,h,cfgs[kind.id],mode);
+  $('live').classList.add('live'); $('live').style.transform=`scale(${CW()/80})`;
+}
+function render(){
+  $('kinds').innerHTML=KINDS.filter(k=>k.group===kind.group).map(k=>`<button type="button" data-kind="${k.id}" aria-pressed="${k===kind}">${k.icon} ${k.name}</button>`).join('');
+  $('variants').innerHTML=kind.files&&kind.files.length>1?kind.files.map((f,i)=>`<button type="button" data-variant="${i}" aria-pressed="${i===variant[kind.id]}">${f[1]}</button>`).join(''):`<span class="desc" style="min-height:0">${GROUP_NOTE[kind.group]}</span>`;
+  document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===kind.group));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+  $('desc').innerHTML=kind.desc;
+  $('phone').dataset.mode=mode;
+  $('stage').hidden=view!=='home'; $('all').classList.toggle('on',view==='all');
+  const [c,r]=sizes[kind.id], [w,h]=dp(c,r);
+  place(c,r,$('widget'));
+  const live=!!kind.live, clear=live?+cfgs[kind.id].bg===0:kind.clear;
+  $('widget').classList.toggle('card',!clear);
+  $('img').hidden=live; $('live').hidden=!live;
+  if(live) drawLive(); else {$('img').src=src(kind,c,r,mode); $('img').alt=`วิดเจ็ต${kind.name} ขนาด ${c}×${r} ช่อง`}
+  $('size').innerHTML=`<b>${kind.name}</b> · ${c}×${r} ช่อง · ${w}×${h} dp`;
+  document.querySelectorAll('[data-d]').forEach(b=>{const [dc,dr]=b.dataset.d.split(',').map(Number);const [nc,nr]=clamp(kind,c+dc,r+dr);b.disabled=nc===c&&nr===r});
+  renderSide();
+  if(view==='all') renderAll();
+}
+function renderAll(){
+  $('allTitle').textContent=`${kind.name} · ทุกขนาด (${mode==='dark'?'มืด':'สว่าง'}) — แตะเพื่อเลือกขนาดนั้น`;
+  const scale=.5; let html='';
+  const cols=[]; for(let c=minOf(kind)[0];c<=maxOf(kind)[0];c++) cols.push(c);
+  $('matrix').style.gridTemplateColumns=`auto ${cols.map(c=>((c*80-16)*scale)+'px').join(' ')}`;
+  html+='<span></span>'+cols.map(c=>`<span class="cap">${c} คอลัมน์</span>`).join('');
+  for(let r=minOf(kind)[1];r<=maxOf(kind)[1];r++){
+    html+=`<span class="cap">${r} แถว</span>`;
+    for(const c of cols){const [w,h]=dp(c,r);
+      html+=kind.live?`<figure><div class="mini" data-pick="${c}x${r}" style="width:${w*scale}px;height:${h*scale}px" role="img" aria-label="${kind.name} ${c}×${r}"><div class="live" data-mini="${w}x${h}" style="transform:scale(${scale})"></div></div><figcaption>${c}×${r} · ${w}×${h}dp</figcaption></figure>`
+        :`<figure><img loading="lazy" src="${src(kind,c,r,mode)}" width="${w*scale}" height="${h*scale}" alt="${kind.name} ${c}×${r}" data-pick="${c}x${r}"><figcaption>${c}×${r} · ${w}×${h}dp</figcaption></figure>`}
+  }
+  $('matrix').innerHTML=html;
+  if(kind.live) document.querySelectorAll('[data-mini]').forEach(el=>{const [w,h]=el.dataset.mini.split('x').map(Number);LIVE.render(el,w,h,cfgs[kind.id],mode);el.classList.add('live')});
+}
+
+// ---------- side panel: the app's "ปรับแต่งวิดเจ็ต" screen for แต่งเอง, notes for the standard ones ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const colsOf=s=>s.cols>0?s.cols:s.half?2:0;
+function slotLabel(s){const h=s.id&&LIVE.HAB[s.id];
+  if(s.t==='habit') return h?`${h.icon} ${h.name}`:'💧 นิสัยเดียว'; if(s.t==='heat') return '🟩 ความถี่ · '+(h?`${h.icon} ${h.name}`:'รวมทุกนิสัย');
+  if(s.t==='cal') return '📅 ปฏิทิน'+(h?` · ${h.icon} ${h.name}`:''); if(s.t==='streak') return '🔥 ต่อเนื่อง · '+(h?`${h.icon} ${h.name}`:'ยังไม่เลือก'); return SLOT_NAMES[s.t]}
+function chips(key,opts,cur){return `<div class="chips" role="group">${opts.map(([v,l])=>`<button type="button" class="chip" data-set="${key}" data-val="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`}
+function renderSide(){
+  const side=$('side');
+  if(!kind.live){
+    side.innerHTML=`<div class="card"><h2>${kind.icon} ${kind.name} · มาตรฐาน</h2><p>ภาพนี้มาจากโค้ดวิดเจ็ตจริงบน Android ลองยืดหดเพื่อดูว่าแต่ละขนาดแสดงอะไร</p>
+      <p>ในแอปเปลี่ยนได้: โหมดสว่าง/มืด และสีหลัก 9 สี${kind.id==='single'?' · เลือกได้หลายนิสัย':kind.id==='heat'?' · รวมทุกนิสัยหรือทีละนิสัย':''}</p></div>
+      <div class="card"><h2>✨ อยากจัดวางเอง?</h2><p>วิดเจ็ต “แต่งเอง” เลือกได้ว่าจะใส่อะไรตรงไหน วางคู่กันได้ พื้นหลังโปร่งใส ปรับขนาดตัวอักษร และแชร์แบบให้เพื่อน</p>
+      <button type="button" class="btn main" data-group="custom">ลองแต่งเอง</button></div>`;
+    return;
+  }
+  const c=cfgs[kind.id], sl=c.slots;
+  side.innerHTML=`<div class="card"><h2>ส่วนประกอบ</h2><p>เรียงซ้ายไปขวา บนลงล่าง · แต่ละชิ้นกว้างกี่ช่องก็ได้ แถวหนึ่งใส่ได้เท่าจำนวนคอลัมน์ของวิดเจ็ต</p>
+    <div class="slots">${sl.length?sl.map((s,i)=>`<div class="slotrow"><div class="slottop"><span title="${esc(slotLabel(s))}">${esc(slotLabel(s))}</span>
+      <button type="button" class="ib" data-up="${i}" ${i?'':'disabled'} aria-label="เลื่อนขึ้น">▲</button><button type="button" class="ib" data-down="${i}" ${i<sl.length-1?'':'disabled'} aria-label="เลื่อนลง">▼</button>
+      <button type="button" class="ib" data-del="${i}" aria-label="ลบ">✕</button></div><div class="chips">
+      <button type="button" class="chip" data-cols="${i}" aria-pressed="${!!colsOf(s)}" aria-label="ความกว้าง แตะเพื่อเปลี่ยน">↔ ${colsOf(s)?'กว้าง '+colsOf(s)+' ช่อง':'กว้างเต็มแถว'}</button>
+      <button type="button" class="chip" data-rows="${i}" aria-pressed="${!!s.rows}" aria-label="ความสูง แตะเพื่อเปลี่ยน">↕ ${s.rows?'สูง '+s.rows+' แถว':'สูงอัตโนมัติ'}</button>
+      ${({cal:[['h','นิสัย'],['p','ตาราง'],['m','ประจำเดือน']],habit:[['n','ชื่อ'],['c','ตัวเลข']]}[s.t]||[]).map(([f,n])=>{const on=(s.show??SHOW_D[s.t]).includes(f);return `<button type="button" class="chip" data-show="${i}|${f}" aria-pressed="${on}">${on?'✓ ':''}${n}</button>`}).join('')}
+      </div></div>`).join(''):'<p>ยังว่างอยู่ · แตะ ＋ บนวิดเจ็ตหรือปุ่มด้านล่าง</p>'}</div>
+    <button type="button" class="btn" data-add="${sl.length}|0">＋ เพิ่มส่วน</button>
+    <label class="tog" for="optAdd">กล่อง ＋ ในที่ว่าง<input type="checkbox" id="optAdd" data-check="add" ${c.add!==false?'checked':''}></label>
+    <label class="tog" for="optHide">ซ่อนนิสัยที่ทำครบแล้ว<input type="checkbox" id="optHide" data-check="hideDone" ${c.hideDone?'checked':''}></label></div>
+  <div class="card"><h2>หน้าตา</h2>
+    <span class="lab">โหมดสี</span>${chips('mode',[['auto','ตามระบบ'],['light','☀️ สว่าง'],['dark','🌙 มืด']],c.mode)}
+    <span class="lab">สีหลัก</span><div class="chips">${['',...ACCENTS].map(a=>`<button type="button" class="sw" data-set="accent" data-val="${a}" aria-pressed="${(c.accent||'')===a}" aria-label="${a?'สี '+a:'ตามธีม'}" style="background:${a||'var(--soft)'};color:var(--fg)">${a?'':'ธีม'}</button>`).join('')}</div>
+    <span class="lab">พื้นหลัง</span>${chips('bg',[[100,'ทึบ'],[85,'85%'],[60,'60%'],[35,'35%'],[0,'โปร่งใส']],c.bg)}
+    ${+c.bg<100?`<span class="lab">สีตัวอักษร</span>${chips('ink',[['auto','ตามธีม'],['light','ขาว'],['dark','ดำ']],c.ink)}`:''}
+    <span class="lab">ขนาดตัวอักษร</span>${chips('text',[['s','เล็ก'],['m','กลาง'],['l','ใหญ่']],c.text)}
+    <label class="tog" for="optHead">หัวข้อของแต่ละส่วน<input type="checkbox" id="optHead" data-check="header" ${c.header!==false?'checked':''}></label></div>
+  <div class="card"><h2>แชร์แบบวิดเจ็ตนี้</h2><p>โค้ดนี้ใช้ได้จริงในแอป: คัดลอกแล้วเปิดแอปปูนา › ตั้งค่า › วิดเจ็ตหน้าโฮม › 📥 ใส่โค้ดจากเพื่อน ดูหน้าตาก่อนแล้วกดเพิ่มลงหน้าโฮม</p>
+    <div class="code" id="code">${esc(code)}</div>
+    <button type="button" class="btn main" data-copy>📋 คัดลอกโค้ด</button>
+    <div class="paste"><input id="pasteIn" placeholder="วางโค้ด HL1-… ที่นี่" autocomplete="off"><button type="button" class="btn" data-paste>ใช้</button></div></div>
+  <button type="button" class="btn" data-reset>คืนค่าตัวอย่างนี้</button>`;
+  refreshCode();
+}
+let codeSeq=0;
+function refreshCode(){ if(!kind.live) return; const n=++codeSeq;
+  if(!('CompressionStream' in window)){code='เบราว์เซอร์นี้สร้างโค้ดไม่ได้';$('code')&&($('code').textContent=code);return}
+  LIVE.exportCode(cfgs[kind.id]).then(c=>{if(n!==codeSeq)return;code=c;const el=$('code');if(el)el.textContent=c})}
+function changed(){saveCfg();render()}
+
+// ---------- the ＋ chooser (WidgetAddActivity) and the long-press menu ----------
+function openPicker(at,half){
+  const sheet=$('sheet');
+  sheet.innerHTML=`<h3>ใส่อะไรในช่องนี้</h3>${Object.entries(SLOT_NAMES).map(([t,l])=>`<button type="button" data-pickt="${t}">${l}</button>`).join('')}<button type="button" class="cancel" data-close>ยกเลิก</button>`;
+  sheet.dataset.at=at; sheet.dataset.half=half; $('scrim').hidden=false; sheet.querySelector('button').focus();
+}
+function pickType(t){
+  const sheet=$('sheet');
+  if(t!=='habit'&&t!=='streak'&&t!=='heat'&&t!=='cal') return insertSlot({t});
+  const opts=(t==='heat'||t==='cal'?[['','รวมทุกนิสัย']]:[]).concat(LIVE.HABITS.map(h=>[h.id,`${h.icon} ${h.name}`]));
+  sheet.innerHTML=`<h3>${t==='heat'?'ความถี่ของ':t==='cal'?'สีของวันในปฏิทินมาจาก':t==='streak'?'สถิติต่อเนื่องของ':'นิสัยไหน'}</h3>${opts.map(([id,l])=>`<button type="button" data-pickh="${t}|${id}">${esc(l)}</button>`).join('')}<button type="button" class="cancel" data-close>ยกเลิก</button>`;
+  sheet.querySelector('button').focus();
+}
+function insertSlot(s){
+  const sheet=$('sheet'), at=+sheet.dataset.at, c=cfgs[kind.id];
+  if(+sheet.dataset.half>0) s.cols=+sheet.dataset.half; // fills the empty cells it was tapped in
+  c.slots.splice(Math.min(at,c.slots.length),0,s); $('scrim').hidden=true; changed(); toast('เพิ่ม '+slotLabel(s)+' แล้ว');
+}
+function showMenu(x,y){const m=$('menu'),r=$('phone').getBoundingClientRect();m.hidden=false;
+  m.style.left=Math.min(r.width-190,Math.max(10,x-r.left))+'px';m.style.top=Math.min(r.height-110,Math.max(10,y-r.top))+'px';m.querySelector('button').focus()}
+
+// widget taps: halves count, ＋ opens the chooser, long-press opens the launcher menu
+let press=null, longFired=false;
+$('live').addEventListener('pointerdown',e=>{longFired=false;$('widget').classList.add('pressed');press=setTimeout(()=>{longFired=true;$('widget').classList.remove('pressed');showMenu(e.clientX,e.clientY)},520)});
+const unpress=()=>{clearTimeout(press);$('widget').classList.remove('pressed')};
+['pointerup','pointerleave','pointercancel'].forEach(t=>$('live').addEventListener(t,unpress));
+$('live').addEventListener('contextmenu',e=>{e.preventDefault();longFired=true;unpress();showMenu(e.clientX,e.clientY)});
+$('live').addEventListener('click',e=>{
+  if(longFired){longFired=false;e.stopPropagation();return} // the release after a long-press isn't a tap (and must not close the menu)
+  const t=e.target.closest('[data-inc],[data-dec],[data-plan],[data-period],[data-add],[data-edit],[data-cfg]'); if(!t) return;
+  if(t.dataset.add){const [at,half]=t.dataset.add.split('|');openPicker(at,half);return}
+  if(t.dataset.edit){toast('ในแอปจะเปิดหน้าแก้นิสัยนี้');return}
+  if(t.dataset.cfg){toast('กดค้างที่วิดเจ็ต › ตั้งค่า เพื่อเลือกนิสัย');return}
+  if(LIVE.act(t)){drawLive(); if(t.dataset.period) toast('บันทึกประจำเดือนวันนี้แล้ว · คาดการณ์รอบถัดไปใหม่')}
+});
+
+// drag the handle: the outline follows the pointer, the widget snaps to whole cells
+let drag=null;
+$('handle').addEventListener('pointerdown',e=>{
+  e.preventDefault(); e.stopPropagation(); $('handle').setPointerCapture(e.pointerId);
+  const box=$('home').getBoundingClientRect(); drag={box}; $('home').classList.add('dragging'); move(e);
+});
+function snap(e){const {box}=drag;return clamp(kind,Math.round((e.clientX-box.left+8)/CW()),Math.round((e.clientY-box.top+8)/CH()))}
+function move(e){ if(!drag) return;
+  const {box}=drag, g=$('ghost');
+  g.style.width=Math.max(20,e.clientX-box.left-8)+'px'; g.style.height=Math.max(20,e.clientY-box.top-8)+'px';
+  const [c,r]=snap(e); if(c!==sizes[kind.id][0]||r!==sizes[kind.id][1]){sizes[kind.id]=[c,r];render()}
+}
+$('handle').addEventListener('pointermove',move);
+const end=()=>{ if(!drag) return; drag=null; $('home').classList.remove('dragging'); store.set('size-'+kind.id,sizes[kind.id].join('x')) };
+$('handle').addEventListener('pointerup',end); $('handle').addEventListener('pointercancel',end);
+$('handle').addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!d) return;
+  e.preventDefault(); nudge(...d)});
+function nudge(dc,dr){const [c,r]=sizes[kind.id]; sizes[kind.id]=clamp(kind,c+dc,r+dr); store.set('size-'+kind.id,sizes[kind.id].join('x')); render()}
+function pick(k){kind=k;lastOf[k.group]=k;store.set('kind',k.id);render()}
+
+document.addEventListener('click',e=>{
+  if(!$('menu').hidden&&!e.target.closest('#menu')) $('menu').hidden=true;
+  const t=e.target.closest('button,[data-pick]'); if(!t||t.closest('#live')) return; const d=t.dataset, c=cfgs[kind.id];
+  if(d.kind) pick(KINDS.find(k=>k.id===d.kind))
+  else if(d.group){ if(d.group!==kind.group) pick(lastOf[d.group]) }
+  else if(d.variant){variant[kind.id]=+d.variant;sizes[kind.id]=clamp(kind,...sizes[kind.id]);render()}
+  else if(d.mode){mode=d.mode;store.set('mode',mode);render()}
+  else if(d.view){view=d.view;render()}
+  else if(d.d){nudge(...d.d.split(',').map(Number))}
+  else if(d.pick){sizes[kind.id]=d.pick.split('x').map(Number);store.set('size-'+kind.id,d.pick);view='home';render();scrollTo({top:0,behavior:'smooth'})}
+  else if(d.menu){$('menu').hidden=true; if(d.menu==='cfg'){const s=$('side');s.scrollIntoView({behavior:'smooth',block:'nearest'});s.querySelector('button')?.focus();toast('ตั้งค่าอยู่ในแผงข้าง ๆ · เปลี่ยนแล้วเห็นผลทันที')}}
+  else if(d.pickt) pickType(d.pickt)
+  else if(d.pickh!=null){const [t,id]=d.pickh.split('|');insertSlot(id?{t,id}:{t})}
+  else if(d.close!=null) $('scrim').hidden=true
+  else if(d.add&&kind.live){const [at,half]=d.add.split('|');openPicker(at,half)}
+  else if(d.cols!=null){const s=c.slots[+d.cols],n=(colsOf(s)+1)%5;delete s.half;n?s.cols=n:delete s.cols;changed()}
+  else if(d.rows!=null){const s=c.slots[+d.rows],n=((s.rows||0)+1)%4;n?s.rows=n:delete s.rows;changed()}
+  else if(d.show!=null){const [i,f]=d.show.split('|'),s=c.slots[+i],all=SHOW_D[s.t],sh=s.show??all;s.show=all.split('').filter(x=>x===f?!sh.includes(x):sh.includes(x)).join('');changed()}
+  else if(d.up!=null){const i=+d.up;[c.slots[i-1],c.slots[i]]=[c.slots[i],c.slots[i-1]];changed()}
+  else if(d.down!=null){const i=+d.down;[c.slots[i+1],c.slots[i]]=[c.slots[i],c.slots[i+1]];changed()}
+  else if(d.del!=null){const s=c.slots.splice(+d.del,1)[0];changed();toast('ลบ '+slotLabel(s)+' แล้ว')}
+  else if(d.set){c[d.set]=d.set==='bg'?+d.val:d.val;changed()}
+  else if(d.copy!=null){navigator.clipboard?.writeText(code).then(()=>toast('คัดลอกโค้ดแล้ว ส่งให้เพื่อนวางในแอปได้เลย'),()=>{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);toast('เลือกโค้ดไว้แล้ว กด Ctrl+C เพื่อคัดลอก')})}
+  else if(d.paste!=null){LIVE.importCode($('pasteIn').value).then(r=>{if(r.error){toast(r.error);return}cfgs[kind.id]=r.cfg;changed();toast('ใช้แบบที่วางแล้ว'+(r.missing.length?' · ไม่พบนิสัย '+r.missing.join(', '):''))})}
+  else if(d.reset!=null){cfgs[kind.id]=JSON.parse(JSON.stringify(kind.live));changed();toast('คืนค่าตัวอย่างแล้ว')}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.check; if(k&&kind.live){cfgs[kind.id][k]=e.target.checked;changed()}});
+$('scrim').addEventListener('click',e=>{if(e.target===$('scrim'))$('scrim').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('scrim').hidden=true;$('menu').hidden=true}});
+addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>

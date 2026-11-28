@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ปูนา — แอปสร้างนิสัยดี ฟรี ไม่ต้องสมัคร</title>
+<meta name="description" content="ปูนา แอป Android ช่วยสร้างนิสัยดีและเลิกนิสัยเสีย นับง่ายแค่แตะ แจ้งเตือนตามเวลาที่ตั้ง มีตารางงาน สถิติ วิดเจ็ต และธีมให้ปรับเอง ฟรี ไม่มีโฆษณา ไม่ต้องสมัครสมาชิก">
+<meta name="theme-color" content="#2F7D5B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ปูนา — แอปสร้างนิสัยดี ฟรี ไม่ต้องสมัคร">
+<meta property="og:description" content="นับง่ายแค่แตะ แจ้งเตือนตรงเวลา มีตารางงาน สถิติ วิดเจ็ต และธีมให้ปรับเอง ข้อมูลอยู่ในเครื่องคุณ">
+<meta property="og:url" content="https://applandth.github.io/puna/">
+<meta property="og:image" content="https://applandth.github.io/puna/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://applandth.github.io/puna/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5EF; --surface:#FFFFFF; --fg:#1B2A22; --muted:#5E6E64; --line:#DCE3D8;
+  --accent:#2F7D5B; --accent-ink:#FFFFFF; --soft:#DCEDE2; --sun:#E8924A; --shell:#7A3E14;
+  --display:"Mitr","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px; --max:1120px;
+  color-scheme:light;
+}
+/* light only (user, 2026-11-09): the site always uses the app's light ปูนา theme */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.3;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 26px;font-weight:600;text-decoration:none;font-size:1.05rem;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn-ghost{border-color:var(--line);color:var(--fg);background:var(--surface)}
+.btn svg{width:22px;height:22px;flex:none}
+.eyebrow{display:inline-block;font-weight:600;font-size:.85rem;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 14px;margin-bottom:14px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--fg);text-decoration:none}
+.brand img{width:34px;height:34px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500}
+.nav ul a:hover{color:var(--fg);background:var(--soft)}
+.nav .btn{padding:9px 18px;font-size:.95rem}
+@media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:48px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{font-size:1.15rem;color:var(--muted);margin:20px 0 30px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta{margin-top:16px;color:var(--muted);font-size:.9rem}
+.hero-art{position:relative;justify-self:center;width:min(340px,80vw)}
+.hero-art::before{content:"";position:absolute;inset:-12% -30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 28%,transparent),transparent);z-index:-1}
+.float{position:absolute;height:auto;border-radius:20px;box-shadow:0 18px 40px rgb(0 0 0 / .22)}
+.float.w1{width:62%;left:-34%;bottom:12%}
+.float.w2{width:38%;right:-20%;top:14%}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .lede{margin-inline:auto}.cta{justify-content:center}.float.w1{left:-14%}.float.w2{right:-12%}}
+
+/* phone frame */
+.phone{position:relative;border-radius:44px;padding:10px;background:#111;box-shadow:0 30px 70px rgb(0 0 0 / .28),inset 0 0 0 2px #333}
+.phone img{border-radius:34px;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;background:var(--surface)}
+.phone::after{content:"";position:absolute;top:20px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#000}
+
+/* badges */
+.badges{border-block:1px solid var(--line);background:var(--surface)}
+.badges ul{list-style:none;margin:0 auto;padding:22px 20px;max-width:var(--max);display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.badges li{display:flex;align-items:center;gap:10px;font-weight:500;justify-content:center;text-align:left;font-size:.95rem}
+.badges .ic{font-size:1.5rem}
+@media (max-width:860px){.badges ul{grid-template-columns:repeat(2,1fr)}.badges li{justify-content:flex-start}.badges li:last-child{grid-column:1/-1}}
+
+section{padding:88px 0}
+.head{text-align:center;max-width:680px;margin:0 auto 56px}
+.head h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.head p{color:var(--muted);margin-top:12px;font-size:1.08rem}
+
+/* feature rows */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:96px}
+.feature:last-child{margin-bottom:0}
+.feature:nth-child(even) .shots{order:-1}
+.feature h3{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:12px}
+.feature > div > p{color:var(--muted);font-size:1.05rem}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232F7D5B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.shots{display:flex;justify-content:center;gap:18px}
+.shots .phone{width:min(290px,70vw)}
+.shots.two .phone{width:min(250px,42vw)}
+.shots.two .phone:nth-child(2){margin-top:48px}
+@media (max-width:860px){.feature{grid-template-columns:1fr;gap:36px;margin-bottom:72px}.feature:nth-child(even) .shots{order:0}}
+
+/* tap demo */
+.tapdemo{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.tapdemo span{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:.92rem}
+.tapdemo b{font-family:var(--display);color:var(--accent)}
+
+/* widgets */
+.widgets{background:var(--soft);color:var(--fg)}
+.widgets .head p{color:var(--muted)}
+.widgets .eyebrow{background:var(--surface);color:var(--accent)}
+/* every widget card is the same size; the picture is centred in a fixed box, so rows never go ragged */
+.wcards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1080px;margin:0 auto}
+.wcards .span2{grid-column:span 2}
+.wcards.four{grid-template-columns:repeat(2,1fr);max-width:860px}
+.wcard{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.wcard .shot{height:200px;display:flex;align-items:center;justify-content:center;border-radius:18px;padding:10px;box-sizing:border-box;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 62%,#fff) 0%,var(--accent) 55%,color-mix(in srgb,var(--accent) 60%,var(--fg)) 100%)}
+.wcards.four .shot{height:360px}
+.wcard img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:18px;filter:drop-shadow(0 8px 18px rgb(0 0 0 / .25))}
+.wcard figcaption{font-size:.92rem;line-height:1.55;color:var(--muted)}
+.wcard figcaption b{display:block;color:var(--fg);font-family:var(--display);font-weight:600;font-size:1.02rem;margin-bottom:2px}
+.wsub{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1040px;margin:0 auto 18px}
+.wsub h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:0}
+.wsub p{margin:0;color:var(--muted)}
+.wsub .eyebrow{margin:0 10px 0 0;vertical-align:middle}
+.cust{margin-top:96px}
+.widgets .eyebrow.gold{background:color-mix(in srgb,var(--sun) 24%,#fff);color:var(--shell)}
+.cust .wcard{background:var(--surface)}
+.how{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;max-width:1040px;margin:72px auto 0}
+.how h3{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:10px}
+.how p{color:rgb(255 255 255 / .85)}
+.plus{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border:1.5px dashed currentColor;border-radius:8px;font-weight:700;margin-right:4px}
+.cshot{display:flex;justify-content:center}.cshot .phone{width:min(280px,70vw)}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;max-width:1040px;margin:72px auto 0;background:rgb(0 0 0 / .18);border-radius:28px;padding:32px}
+.share h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-bottom:10px}
+.share p{color:rgb(255 255 255 / .85)}
+.codebox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.codebox code{color:var(--accent);font-size:.85rem;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
+.codebox span{justify-self:start;background:var(--soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem}
+.wnote{text-align:center;margin-top:44px}
+.wnote .btn-ghost{background:var(--surface);color:var(--accent);border-color:var(--line)}
+@media (max-width:960px){.wcards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.how,.share{grid-template-columns:1fr}.how{gap:32px}.share{padding:24px}}
+@media (max-width:520px){.wcards,.wcards.four{gap:12px}.wcard{padding:12px;border-radius:18px}.wcard .shot{height:132px}.wcards.four .shot{height:230px}
+  .wcard figcaption{font-size:.82rem}.wcard figcaption b{font-size:.92rem}.cust{margin-top:72px}}
+
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1000px;margin:0 auto}
+.themes figure{margin:0;text-align:center}
+.themes figcaption{margin-top:12px;font-weight:500;color:var(--muted)}
+.themes .phone{padding:7px;border-radius:32px}.themes .phone img{border-radius:26px}.themes .phone::after{top:14px;width:8px;height:8px;margin-left:-4px}
+@media (max-width:860px){.themes{grid-template-columns:repeat(2,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:40px}
+.chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.95rem}
+
+/* grid of small features */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card .ic{font-size:1.9rem;line-height:1;margin-bottom:14px}
+.card h3{font-size:1.15rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.97rem}
+@media (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* install */
+.install{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:960px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--bg);border-radius:var(--r);padding:28px 24px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:600;margin-bottom:14px}
+.steps h3{font-size:1.15rem;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:.97rem}
+.dl{text-align:center;margin-top:44px}
+.dl .meta{margin-top:12px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.steps.s4{grid-template-columns:repeat(4,1fr);max-width:none;margin-top:36px}
+@media (max-width:980px){.steps.s4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps.s4{grid-template-columns:1fr}}
+.steps .ico{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:var(--surface);color:var(--accent);vertical-align:-.35em}
+.ptabs{display:flex;justify-content:center;gap:8px;margin:0 auto 8px;flex-wrap:wrap}
+.ptabs button{font:inherit;font-weight:600;border:2px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:10px 22px;cursor:pointer}
+.ptabs button[aria-selected="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.ppanel .dl{margin-top:28px}
+.soon{max-width:560px;margin:28px auto 0;text-align:center;background:var(--bg);border-radius:var(--r);padding:32px 24px}.soon .soonic{font-size:2.6rem;line-height:1}.soon h3{font-size:1.3rem;margin:10px 0 6px}.soon p{color:var(--muted);margin:0}
+.iosnote{max-width:640px;margin:24px auto 0;text-align:center;color:var(--muted);background:var(--bg);border-radius:18px;padding:14px 20px}.iosnote b{color:var(--fg)}
+.brands{max-width:780px;margin:28px auto 0;display:grid;gap:12px}
+.brands details{background:var(--bg);border-radius:18px;padding:0 22px}
+.brands summary{cursor:pointer;padding:16px 0;font-weight:600}
+.brands ul{margin:0 0 12px;padding-left:1.2em;color:var(--muted)}.brands li{margin-bottom:6px}.brands li b{color:var(--fg)}
+.brands p{color:var(--muted);margin:0 0 14px}.brands .small{font-size:.88rem}
+.qrbox[hidden]{display:none}
+.qrbox{display:flex;align-items:center;gap:20px;justify-content:center;margin-top:40px;color:var(--muted)}
+.qrbox #qr{background:#fff;padding:10px;border-radius:14px;line-height:0}.qrbox #qr svg{width:132px;height:132px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--muted)}
+
+/* support */
+.support{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:0 auto}
+.support .card{display:flex;flex-direction:column;gap:12px;padding:32px}
+.support .card h3{font-size:1.35rem}
+.support .card .btn{align-self:flex-start;margin-top:auto}
+.qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.qr img{width:150px;height:150px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:4px}
+.qr small{color:var(--muted);font-size:.88rem;flex:1;min-width:140px}
+@media (max-width:760px){.support{grid-template-columns:1fr}}
+
+/* final cta + footer */
+.final{background:var(--accent);color:#fff;text-align:center;border-radius:32px;padding:64px 24px;margin:0 20px}
+.final h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.final p{color:rgb(255 255 255 / .8);margin:12px 0 28px}
+.final .btn-main{background:#fff;color:var(--accent);box-shadow:none}
+footer{padding:40px 0 48px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer a{color:var(--muted)}
+
+/* scroll reveal (only when JS + motion allowed) */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav class="nav" id="nav" aria-label="เมนูหลัก">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34">ปูนา</a>
+    <ul>
+      <li><a href="#features">ฟีเจอร์</a></li>
+      <li><a href="#widgets">วิดเจ็ต</a></li>
+      <li><a href="#themes">ธีม</a></li>
+      <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+      <li><a href="#support">สนับสนุน</a></li>
+    </ul>
+    <a class="btn btn-main" href="#download">ดาวน์โหลดฟรี</a>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">แอป Android · ฟรี</span>
+      <h1>สร้างนิสัยดี<br><em>ทีละวัน</em> ง่ายแค่แตะ</h1>
+      <p class="lede">ปูนาช่วยให้คุณทำสิ่งดี ๆ ได้ต่อเนื่อง ทั้งดื่มน้ำ ออกกำลังกาย อ่านหนังสือ สวดมนต์ ไปจนถึงเลิกนิสัยที่อยากเลิก มีแจ้งเตือนตรงเวลา ตารางงาน สถิติ และวิดเจ็ตบนหน้าจอ</p>
+      <div class="cta">
+        <a class="btn btn-main" href="download/Puna.apk" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ดาวน์โหลดสำหรับ Android
+        </a>
+        <a class="btn btn-ghost" href="#download" data-ios>🍎 iPhone เร็ว ๆ นี้</a>
+      </div>
+      <p class="meta">เวอร์ชัน 1.1 · ขนาด 1.6 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
+    </div>
+    <div class="hero-art">
+      <div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้ของแอปปูนา แสดงนิสัยที่ต้องทำ ตารางงาน และความคืบหน้าวันนี้" width="390" height="844" fetchpriority="high"></div>
+      <img class="float w1" src="img/w-HabitWidget.webp" alt="" width="608" height="544">
+      <img class="float w2" src="img/w-SingleHabitWidget.webp" alt="" width="288" height="352">
+    </div>
+  </div>
+</header>
+
+<div class="badges">
+  <ul>
+    <li><span class="ic" aria-hidden="true">🆓</span>ฟรี ไม่มีโฆษณา</li>
+    <li><span class="ic" aria-hidden="true">🙅</span>ไม่ต้องสมัครสมาชิก</li>
+    <li><span class="ic" aria-hidden="true">📴</span>ใช้ได้แม้ไม่มีเน็ต</li>
+    <li><span class="ic" aria-hidden="true">🔒</span>ข้อมูลอยู่ในเครื่องคุณ</li>
+    <li><span class="ic" aria-hidden="true">🗣️</span>ภาษาไทยทั้งแอป</li>
+  </ul>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">ฟีเจอร์</span>
+      <h2>ทุกอย่างที่ต้องใช้ ในแอปเดียว</h2>
+      <p>ไม่ต้องสลับหลายแอป ทั้งนิสัย ตารางงาน นัดหมาย สุขภาพ และสถิติ อยู่ด้วยกันหมด</p>
+    </div>
+
+    <article class="feature reveal">
+      <div>
+        <span class="eyebrow">✋ นับนิสัย</span>
+        <h3>แตะครั้งเดียว ก็นับแล้ว</h3>
+        <p>ไม่ต้องกดหาปุ่มเล็ก ๆ แตะฝั่งขวาของการ์ดเพื่อเพิ่ม แตะฝั่งซ้ายเพื่อลด ตัวเลขใหญ่อ่านง่าย เห็นทันทีว่าทำไปเท่าไรแล้ว</p>
+        <div class="tapdemo" aria-hidden="true"><span>แตะซ้าย <b>−1</b></span><span>แตะขวา <b>+1</b></span><span>กด › <b>ตั้งค่า</b></span></div>
+        <ul class="ticks">
+          <li>ตั้งเป้าเป็นจำนวนต่อวัน หรือจำนวนวันต่อสัปดาห์</li>
+          <li>มีโหมด “ตั้งใจเลิก” สำหรับสิ่งที่อยากลด เช่น น้ำหวาน บุหรี่</li>
+          <li>10 หมวด เช่น สุขภาพ การเรียน งานบ้าน ธรรมะ การเงิน พร้อมไอคอนให้เลือกเยอะ</li>
+          <li>ดูล่วงหน้าได้ว่าวันไหนต้องทำอะไร และเพิ่มนิสัยที่เริ่มในอนาคตได้</li>
+        </ul>
+      </div>
+      <div class="shots"><div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้ มีแถบวัน 7 วัน การ์ดนิสัยพร้อมจำนวน" width="390" height="844" loading="lazy"></div></div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="eyebrow">⏰ แจ้งเตือน</span>
+        <h3>เตือนตามจังหวะชีวิตคุณ</h3>
+        <p>ตั้งได้ละเอียดว่าจะให้เตือนแบบไหน และพูดอะไร</p>
+        <ul class="ticks">
+          <li>เตือนวันละครั้ง หลายเวลา หรือทุก ๆ กี่ชั่วโมงในช่วงที่กำหนด</li>
+          <li>เขียนข้อความแจ้งเตือนเองได้ทุกรายการ</li>
+          <li>ข้อความสลับระหว่างให้กำลังใจ กับแซวขำ ๆ ให้ไม่น่าเบื่อ</li>
+          <li>เตือนซ้ำถ้ายังไม่ทำ และสรุปตอนเย็น เลือกเปิดหรือปิดเองได้</li>
+        </ul>
+      </div>
+      <div class="shots"><div class="phone"><img src="img/screen-remind.webp" alt="หน้าตั้งค่าการแจ้งเตือน เลือกเตือนทุก 2 ชั่วโมง ตั้งแต่ 8 โมงถึง 2 ทุ่ม" width="390" height="844" loading="lazy"></div></div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="eyebrow">🗓️ ตาราง</span>
+        <h3>งาน กิจกรรม นัดหมาย ครบในที่เดียว</h3>
+        <p>จดสิ่งที่ต้องทำไว้คู่กับนิสัย จะได้เห็นภาพรวมของทั้งวัน</p>
+        <ul class="ticks">
+          <li>แยกประเภท งาน · กิจกรรม · นัดหมาย พร้อมเวลาและสถานที่</li>
+          <li>ทำซ้ำรายวัน รายสัปดาห์ รายเดือน และเตือนล่วงหน้า</li>
+          <li>ปฏิทินเลื่อนดูได้ยาว ๆ ทั้งอดีตและอนาคต</li>
+          <li>บันทึกอารมณ์และโน้ตประจำวันได้</li>
+        </ul>
+      </div>
+      <div class="shots two">
+        <div class="phone"><img src="img/screen-plan.webp" alt="รายการตารางงาน มีงานเลยกำหนด นัดหมอฟัน และซ้อมฟุตบอล" width="390" height="844" loading="lazy"></div>
+        <div class="phone"><img src="img/screen-cal.webp" alt="ปฏิทินรายเดือน สีเข้มคือวันที่ทำนิสัยได้มาก" width="390" height="844" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="eyebrow">📊 สถิติและรางวัล</span>
+        <h3>เห็นความก้าวหน้า แล้วอยากทำต่อ</h3>
+        <p>สถิติที่อ่านง่าย พร้อมรางวัลเล็ก ๆ ให้มีกำลังใจ</p>
+        <ul class="ticks">
+          <li>ดูรายสัปดาห์ เดือน ปี หรือเลือกช่วงวันเอง</li>
+          <li>ตารางความถี่แบบช่องสี เห็นทันทีว่าวันไหนทำได้ดี</li>
+          <li>นับวันต่อเนื่อง อัตราสำเร็จ และแยกดูทีละหมวด</li>
+          <li>ปลดล็อกรางวัล เช่น ไฟไม่มอด นักล่าเป้า วันเพอร์เฟกต์</li>
+        </ul>
+      </div>
+      <div class="shots two">
+        <div class="phone"><img src="img/screen-stats.webp" alt="สถิติรายสัปดาห์ อัตราสำเร็จ 69% และกราฟแท่ง" width="390" height="844" loading="lazy"></div>
+        <div class="phone"><img src="img/screen-awards.webp" alt="หน้ารางวัล แสดงรางวัลที่ได้และความคืบหน้าไปรางวัลถัดไป" width="390" height="844" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="eyebrow">🎯 ภารกิจ</span>
+        <h3>เลือกรับภารกิจที่อยากทำ สำเร็จได้ 💪</h3>
+        <p>แอปสุ่มภารกิจจากนิสัยของคุณเองมาเสนอ ชอบอันไหนกดรับ ไม่ชอบก็สุ่มใหม่ ยากพอดีตัว ไม่ง่ายจนเบื่อ ไม่ยากจนท้อ</p>
+        <ul class="ticks">
+          <li>แยกแท็บชัดเจน ☀️ รายวัน · 📅 รายเดือน · 🛒 ร้านค้า พร้อมเวลาที่เหลือของแต่ละภารกิจ</li>
+          <li>ภารกิจรายวัน 3 ระดับ ง่าย · กลาง · ยาก ยิ่งยากยิ่งได้ 💪 เยอะ สุ่มใหม่ได้วันละ 5 ครั้ง หมดเวลาตอนเที่ยงคืน</li>
+          <li>ภารกิจรายเดือน กดรับวันไหนก็ได้ เป้าคิดจากวันที่รับถึงสิ้นเดือน และมีวันพักในตัว</li>
+          <li>ไม่มีอะไรค้างข้ามวันข้ามเดือน ทำเสร็จแล้วลืมกดรับ แอปเก็บ 💪 ให้เอง</li>
+          <li>พลาดไปวันหนึ่งก็ซ่อมได้ด้วย 🩹 ไม่ต้องเริ่มนับใหม่</li>
+          <li>เอา 💪 ไปแลกธีมสไตล์ศิลปะกว่า 20 แบบ (กด 👁 ลองก่อนแลกได้) เอฟเฟกต์ฉลอง ชุดไอคอน และข้อความให้กำลังใจ 10 สาย เช่น เพื่อนกวนตีน สายฮา สายหมา นักมวย ทหาร นักการเมือง นักวิทยาศาสตร์ แมวเหมียว และยายใจดี (กด 💬 ลองฟังก่อนแลกได้)</li>
+        </ul>
+      </div>
+      <div class="shots two">
+        <div class="phone"><img src="img/screen-quests.webp" alt="แท็บภารกิจรายวัน รับแล้ว 2 จาก 3 ภารกิจ มีแถบความคืบหน้าและปุ่มรับภารกิจ" width="390" height="844" loading="lazy"></div>
+        <div class="phone"><img src="img/screen-shop.webp" alt="แท็บร้านค้า ธีมอาร์ตนูโว อาร์ตเดโค วินเทจ เรโทร มูจิ เจแปนดิ แต่ละอันมีปุ่มลองก่อนแลก" width="390" height="844" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="eyebrow">💗 สุขภาพ</span>
+        <h3>ดูแลตัวเองไปพร้อมกัน</h3>
+        <p>บันทึกเรื่องสุขภาพที่สำคัญ โดยไม่ต้องลงแอปเพิ่ม</p>
+        <ul class="ticks">
+          <li>บันทึกประจำเดือน พร้อมคาดการณ์รอบถัดไป และเตือนล่วงหน้า</li>
+          <li>บันทึกน้ำหนักแล้วกดบันทึก เห็นกราฟตั้งแต่วันแรก</li>
+          <li>คำนวณ BMI ให้อัตโนมัติ ใส่ส่วนสูงครั้งเดียว เลือกเกณฑ์คนเอเชียหรือสากลได้</li>
+          <li>บันทึกชั่วโมงการนอน ดูค่าเฉลี่ยรายสัปดาห์</li>
+          <li>ปิดหมวดนี้ได้ถ้าไม่ใช้</li>
+        </ul>
+      </div>
+      <div class="shots"><div class="phone"><img src="img/screen-health.webp" alt="หน้าสุขภาพ กราฟน้ำหนัก BMI 22.9 อยู่ในเกณฑ์ปกติ และการนอน" width="390" height="844" loading="lazy"></div></div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="eyebrow">🌐 ภาษา</span>
+        <h3>ใช้ได้ 10 ภาษา</h3>
+        <p>เปลี่ยนภาษาได้ที่หน้าตั้งค่า ทั้งแอป วิดเจ็ต และการแจ้งเตือนเปลี่ยนตามทั้งหมด</p>
+        <ul class="ticks">
+          <li>ไทย · English · 中文 · Español · हिन्दी · العربية · Português · Русский · 日本語 · Français</li>
+          <li>วันที่และชื่อวันเป็นแบบของแต่ละภาษา ภาษาอาหรับแสดงจากขวาไปซ้าย</li>
+          <li>ภารกิจ ข้อความให้กำลังใจทุกสาย และธีม แปลครบทุกภาษา</li>
+          <li>ติดตั้งใหม่เริ่มเป็นภาษาอังกฤษ เปลี่ยนเป็นไทยได้ในแตะเดียว</li>
+        </ul>
+      </div>
+      <div class="shots two">
+        <div class="phone"><img src="img/screen-lang-en.webp" alt="หน้าวันนี้เป็นภาษาอังกฤษ" width="390" height="844" loading="lazy"></div>
+        <div class="phone"><img src="img/screen-lang-ja.webp" alt="หน้าวันนี้เป็นภาษาญี่ปุ่น" width="390" height="844" loading="lazy"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="widgets" id="widgets">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">วิดเจ็ต</span>
+      <h2>นับได้จากหน้าโฮม ไม่ต้องเปิดแอป</h2>
+      <p>ยืดหดได้ทุกขนาด เนื้อหาจัดตัวเองให้พอดีเสมอ แตะเพิ่ม−ลดได้จากหน้าจอเลย</p>
+    </div>
+
+    <div class="wsub reveal"><h3>มาตรฐาน · พร้อมใช้ 7 แบบ</h3><p>เลือกสีหลักและโหมดสว่าง/มืดได้</p></div>
+    <div class="wcards reveal">
+      <figure class="wcard"><div class="shot"><img src="img/w-HabitWidget.webp" alt="วิดเจ็ตนิสัยวันนี้ แสดงรายการนิสัยพร้อมความคืบหน้า" width="608" height="544" loading="lazy"></div>
+        <figcaption><b>📋 นิสัยวันนี้</b>แตะครึ่งขวาของแถวเพื่อเพิ่ม ครึ่งซ้ายเพื่อลด</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-SummaryWidget.webp" alt="วิดเจ็ตสรุปวันนี้ วงความคืบหน้า ข้อความให้กำลังใจ และรายการนิสัย" width="448" height="352" loading="lazy"></div>
+        <figcaption><b>⭕ สรุปวันนี้</b>วงความคืบหน้า ยิ่งขยายยิ่งเห็นนิสัยและความถี่เพิ่ม</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-SingleHabitWidget-multi.webp" alt="วิดเจ็ตนิสัยเดียว สามนิสัยเรียงเป็นคอลัมน์" width="608" height="352" loading="lazy"></div>
+        <figcaption><b>💧 นิสัยเดียว</b>ตัวนับใหญ่ ๆ กว้างขึ้นก็เรียงหลายนิสัยเป็นคอลัมน์</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-AgendaWidget.webp" alt="วิดเจ็ตตาราง งานและนัดหมายถัดไป" width="608" height="352" loading="lazy"></div>
+        <figcaption><b>🗓️ ตาราง</b>งาน กิจกรรม นัดหมาย ติ๊กงานเสร็จได้จากหน้าโฮม</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-HeatWidget.webp" alt="วิดเจ็ตความถี่ ช่องสีย้อนหลัง" width="608" height="352" loading="lazy"></div>
+        <figcaption><b>🟩 ความถี่</b>ช่องสีย้อนหลัง รวมทุกนิสัยหรือทีละนิสัย</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-PeriodWidget.webp" alt="วิดเจ็ตประจำเดือน นับวันถึงรอบถัดไป พร้อมปุ่มมาวันนี้" width="288" height="352" loading="lazy"></div>
+        <figcaption><b>🩸 ประจำเดือน</b>นับวันถึงรอบถัดไป กด “มาวันนี้” ได้ทันที</figcaption></figure>
+      <figure class="wcard span2"><div class="shot"><img src="img/w-CalendarWidget.webp" alt="วิดเจ็ตปฏิทินเดือนนี้ สีของวันตามการทำนิสัย จุดวันที่มีนัด และแถบประจำเดือน" width="448" height="544" loading="lazy"></div>
+        <figcaption><b>📅 ปฏิทิน</b>สีของวันบอกว่าทำนิสัยได้แค่ไหน จุดคือวันที่มีงาน/นัดหมาย แถบใต้วันคือประจำเดือน เลือกได้ว่าจะโชว์อะไร</figcaption></figure>
+    </div>
+
+    <div class="cust">
+      <div class="wsub reveal"><h3><span class="eyebrow gold">✨ แต่งเอง</span>จัดวางเองทั้งหมด</h3><p>ต่อชิ้นส่วนเองเหมือนเลโก้ แต่ละชิ้นแยกกัน ไม่มีอะไรแถมมา</p></div>
+      <div class="wcards four reveal">
+        <figure class="wcard"><div class="shot"><img src="img/w-CustomWidget-start.webp" alt="วิดเจ็ตแต่งเอง วงความคืบหน้า รายการนิสัย และกล่องบวกในที่ว่าง" width="608" height="736" loading="lazy"></div>
+          <figcaption><b>เริ่มต้น</b>วง · ข้อความ · รายการนิสัย ที่ว่างกลายเป็นกล่อง ＋</figcaption></figure>
+        <figure class="wcard"><div class="shot"><img src="img/w-CustomWidget-duo.webp" alt="วิดเจ็ตแต่งเอง สองนิสัยวางคู่กันและตารางความถี่" width="608" height="736" loading="lazy"></div>
+          <figcaption><b>คู่นิสัย</b>นิสัย 2 ชิ้น + 🔥 ต่อเนื่อง 2 ชิ้น + ความถี่ แยกกันทุกชิ้น</figcaption></figure>
+        <figure class="wcard"><div class="shot"><img src="img/w-CustomWidget-health.webp" alt="วิดเจ็ตแต่งเอง ประจำเดือนคู่กับดื่มน้ำ สีชมพู" width="608" height="928" loading="lazy"></div>
+          <figcaption><b>สุขภาพ</b>ประจำเดือน ดื่มน้ำ ปฏิทินที่โชว์แค่ประจำเดือน และความถี่ สีชมพู</figcaption></figure>
+        <figure class="wcard"><div class="shot"><img src="img/w-CustomWidget-clear.webp" alt="วิดเจ็ตแต่งเอง พื้นหลังโปร่งใส ตัวอักษรขาว" width="608" height="736" loading="lazy"></div>
+          <figcaption><b>โปร่งใส</b>ลอยบนวอลเปเปอร์ ตัวอักษรขาว</figcaption></figure>
+      </div>
+
+      <div class="how reveal">
+        <div>
+          <h3>ทำแบบของคุณเองใน 3 ขั้น</h3>
+          <ul class="ticks light">
+            <li>เพิ่มวิดเจ็ต “✨ แต่งเอง” แล้วยืดให้ได้ขนาดที่ชอบ</li>
+            <li>แตะ <span class="plus">＋</span> ในที่ว่าง เลือกชิ้นที่ต้องการ: นิสัย สถิติต่อเนื่อง ความถี่ วงความคืบหน้า ข้อความ ตาราง ปฏิทิน หรือประจำเดือน</li>
+            <li>กดค้าง › ตั้งค่า เพื่อเรียงลำดับ กำหนดความกว้าง (กี่ช่องก็ได้ แถวหนึ่งใส่ได้เท่าจำนวนคอลัมน์) และความสูง (1–3 แถว) ของแต่ละชิ้น เปลี่ยนสี พื้นหลังโปร่งใส 5 ระดับ และขนาดตัวอักษร</li>
+          </ul>
+        </div>
+        <div class="cshot"><div class="phone"><img src="img/screen-widget-config.webp" alt="หน้าปรับแต่งวิดเจ็ตแต่งเอง มีตัวอย่างสด รายการส่วนประกอบ และปุ่มเพิ่มส่วน" width="390" height="866" loading="lazy"></div></div>
+      </div>
+
+      <div class="share reveal">
+        <div>
+          <span class="eyebrow gold">แชร์ได้</span>
+          <h3>ส่งแบบวิดเจ็ตให้เพื่อนด้วยโค้ดเดียว</h3>
+          <p>กด “คัดลอกโค้ด” แล้วส่งทางแชต เพื่อนเปิดหน้าตั้งค่าวิดเจ็ตแต่งเอง แอปเจอโค้ดที่คัดลอกไว้ให้เอง กด “ใช้แบบนี้” ก็ได้หน้าตาเหมือนกันทันที</p>
+        </div>
+        <div class="codebox" aria-label="ตัวอย่างโค้ด"><code>HL1-q1bKVrJSclbSUcrNT0kFMlMSi7KBvMTk5NS8EiBf2dXAxNTcCShUnJNfUqxkFa2U4fBgx5QHO7Y_2NnxYMfCBztmPtjZ-WDH5hh9oCKQ3KoHO5aDVYDldkx9sLMHLJemFFsLAA</code><span>📋 คัดลอกโค้ด</span></div>
+      </div>
+    </div>
+    <p class="wnote"><a class="btn btn-ghost" href="widgets/index.html">✨ ลองแต่งวิดเจ็ตบนเว็บ</a></p>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">ธีม</span>
+      <h2>แต่งแอปให้เป็นของคุณ</h2>
+      <p>กว่า 40 ธีม ตั้งแต่ธีมตามทฤษฎีสี (พาสเทล โทนเดียว สีตรงข้าม คอนทราสต์สูง) ไปจนถึงสไตล์ศิลปะและการออกแบบ (อาร์ตเดโค อาร์ตนูโว เรโทร มินิมอล มูจิ เจแปนดิ ไซเบอร์พังก์ ป๊อปอาร์ต บรูทัลลิสม์ ฯลฯ) แต่ละธีมมีฟอนต์ เส้น และลวดลายของตัวเอง ทั้งโหมดสว่างและมืด</p>
+    </div>
+    <div class="themes reveal">
+      <figure><div class="phone"><img src="img/screen-theme-popart-light.webp" alt="ธีมป๊อปอาร์ต จุดฮาล์ฟโทน เส้นดำหนา เงาแข็ง" width="390" height="844" loading="lazy"></div><figcaption>💥 Pop Art</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-theme-cyberpunk-dark.webp" alt="ธีมไซเบอร์พังก์ โหมดมืด เส้นนีออน" width="390" height="844" loading="lazy"></div><figcaption>🌆 Cyberpunk · มืด</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-theme-japandi-light.webp" alt="ธีมเจแปนดิ สีไม้ เรียบสงบ ตัวอักษรมีเชิง" width="390" height="844" loading="lazy"></div><figcaption>🍵 Japandi</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-theme-artdeco-dark.webp" alt="ธีมอาร์ตเดโค โหมดมืด เส้นคู่สีทอง" width="390" height="844" loading="lazy"></div><figcaption>🎺 Art Deco · มืด</figcaption></figure>
+    </div>
+    <div class="chips reveal" aria-label="ปรับแต่งได้">
+      <span>🎨 เลือกสีเองทุกส่วน</span><span>🌙 สว่าง · มืด · ตามระบบ</span><span>🔠 ตัวอักษร 3 ขนาด</span><span>⬜ ความมนของมุม</span><span>🃏 การ์ดสว่าง/มืด แยกจากพื้นหลัง</span><span>👁 ลองธีมรางวัลก่อนแลก</span><span>✒️ ฟอนต์ เส้น และลวดลายตามสไตล์</span><span>🛠️ ปรับเองได้ทุกส่วน: ฟอนต์ เส้น เงา มุม ลาย สี (แลกธีมแล้วได้สไตล์ของธีมนั้นมาใช้เพิ่ม)</span><span>🧩 วิดเจ็ตเลือกธีมแยกจากแอปได้</span><span>🌐 10 ภาษา: ไทย English 中文 Español हिन्दी العربية Português Русский 日本語 Français</span>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><h2>และยังมีอีก</h2></div>
+    <div class="cards reveal">
+      <div class="card"><div class="ic" aria-hidden="true">🔒</div><h3>ข้อมูลเป็นของคุณ</h3><p>ทุกอย่างเก็บในเครื่อง ไม่ส่งขึ้นเซิร์ฟเวอร์ ไม่ต้องสมัครบัญชี</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">💾</div><h3>สำรองและย้ายเครื่อง</h3><p>ส่งออกข้อมูลเป็นไฟล์ แล้วนำเข้าในเครื่องใหม่ได้ทันที</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">📴</div><h3>ไม่ต้องใช้เน็ต</h3><p>ใช้ได้ครบทุกฟีเจอร์ แม้อยู่บนเครื่องบินหรือในที่ไม่มีสัญญาณ</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🪶</div><h3>เบาและเร็ว</h3><p>ขนาดไม่ถึง 2 MB ไม่กินพื้นที่ ไม่กินแบต</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">📱</div><h3>เต็มจอทุกรุ่น</h3><p>รองรับจอมีรอยบาก แถบนำทาง และปุ่มย้อนกลับของมือถือ</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">💬</div><h3>บอกเราได้ทุกเรื่อง</h3><p>แจ้งปัญหาหรือเสนอไอเดียได้จากในแอป เราอ่านทุกข้อความ</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="download">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">ดาวน์โหลด</span>
+      <h2>ติดตั้งปูนา</h2>
+      <p>ไม่ต้องสมัคร ตอนนี้แอปยังไม่อยู่บน Play Store ติดตั้งจากไฟล์ APK ได้เลย ใช้เวลาไม่ถึงนาที</p>
+    </div>
+    <div class="ptabs reveal" role="tablist" aria-label="เลือกมือถือ">
+      <button type="button" role="tab" id="tab-android" aria-controls="p-android" aria-selected="true">🤖 Android</button>
+      <button type="button" role="tab" id="tab-ios" aria-controls="p-ios" aria-selected="false">🍎 iPhone · เร็ว ๆ นี้</button>
+    </div>
+
+    <div class="ppanel" id="p-android" role="tabpanel" aria-labelledby="tab-android">
+      <div class="dl">
+        <a class="btn btn-main" href="download/Puna.apk" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ดาวน์โหลด Puna.apk
+        </a>
+        <p class="meta">เวอร์ชัน 1.1 · 1.6 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
+      </div>
+      <ol class="steps s4">
+        <li><h3>ดาวน์โหลดไฟล์</h3><p>เปิดหน้านี้บนมือถือ แล้วกดปุ่มด้านบน ถ้ามีคำเตือนว่า “ไฟล์อาจเป็นอันตราย” กด “ดาวน์โหลดต่อ” ได้เลย</p></li>
+        <li><h3>อนุญาตการติดตั้ง</h3><p>แตะไฟล์ที่โหลดเสร็จ ถ้ามือถือถาม ให้กด “การตั้งค่า” แล้วเปิด “อนุญาตจากแหล่งนี้” ให้เบราว์เซอร์ที่ใช้ (Chrome, Samsung Internet ฯลฯ) แล้วกดย้อนกลับ</p></li>
+        <li><h3>กดติดตั้ง</h3><p>กด “ติดตั้ง” ถ้า Play Protect เตือนว่าไม่รู้จักแอปนี้ ให้กด “รายละเอียดเพิ่มเติม” › “ติดตั้งต่อไป” เพราะแอปไม่ได้มาจาก Play Store</p></li>
+        <li><h3>เปิดแอปแล้วอนุญาตแจ้งเตือน</h3><p>เปิดปูนา กด “อนุญาต” การแจ้งเตือน แล้วเริ่มเพิ่มนิสัยแรก ใส่วิดเจ็ตได้ที่ ตั้งค่า › 🧩 วิดเจ็ตหน้าโฮม</p></li>
+      </ol>
+      <div class="brands">
+        <details><summary>ติดตั้งไม่ได้ หรือกดติดตั้งแล้วไม่มีอะไรเกิดขึ้น (แยกตามยี่ห้อ)</summary>
+          <ul>
+            <li><b>Samsung:</b> One UI 6 ขึ้นไปอาจเปิด “Auto Blocker” ไว้ ซึ่งจะบล็อกแอปนอก Play Store ไปที่ การตั้งค่า › ความปลอดภัยและความเป็นส่วนตัว › Auto Blocker แล้วปิดไว้ระหว่างติดตั้ง</li>
+            <li><b>Xiaomi · Redmi · POCO:</b> อาจมีหน้าสแกนความปลอดภัยขึ้นก่อน รอให้สแกนเสร็จแล้วกด “ติดตั้งต่อ”</li>
+            <li><b>OPPO · realme · OnePlus:</b> อาจขอรหัสบัญชีหรือให้รอนับถอยหลังสักครู่ ทำตามที่หน้าจอบอกแล้วกด “ติดตั้ง”</li>
+            <li><b>vivo:</b> อาจขอรหัสบัญชี vivo ก่อนติดตั้งแอปนอกร้านค้า ใส่รหัสแล้วกด “ติดตั้ง”</li>
+            <li><b>Huawei · HONOR:</b> ถ้าเปิด “โหมด Pure” ไว้ ให้ไปที่ การตั้งค่า › ระบบและการอัปเดต › โหมด Pure แล้วปิด หรือกด “ติดตั้งต่อ” เมื่อระบบถาม</li>
+          </ul>
+          <p class="small">ชื่อเมนูอาจต่างกันเล็กน้อยตามรุ่นและเวอร์ชันของระบบ</p>
+        </details>
+        <details><summary>ให้แจ้งเตือนตรงเวลา ไม่เงียบหาย (แยกตามยี่ห้อ)</summary>
+          <p>หลายยี่ห้อปิดแอปที่ทำงานเบื้องหลังเพื่อประหยัดแบต ทำให้แจ้งเตือนช้าหรือไม่ดัง ตั้งค่าครั้งเดียวพอ:</p>
+          <ul>
+            <li><b>ทุกยี่ห้อ:</b> ในแอปไปที่ ตั้งค่า › 🔔 การแจ้งเตือน แล้วกด “ทดสอบการแจ้งเตือน” ถ้าแอปบอกให้เปิด “การปลุกและการเตือน” ให้เปิดตามที่บอก</li>
+            <li><b>Samsung:</b> การตั้งค่า › แอป › ปูนา › แบตเตอรี่ › เลือก “ไม่จำกัด”</li>
+            <li><b>Xiaomi · Redmi · POCO:</b> กดค้างที่ไอคอนแอป › ข้อมูลแอป › ประหยัดแบตเตอรี่ › “ไม่มีข้อจำกัด” และเปิด “เริ่มอัตโนมัติ”</li>
+            <li><b>OPPO · realme · OnePlus:</b> ข้อมูลแอป › การใช้แบตเตอรี่ › เปิด “อนุญาตกิจกรรมเบื้องหลัง” และ “เริ่มอัตโนมัติ”</li>
+            <li><b>vivo:</b> การตั้งค่า › แบตเตอรี่ › การใช้พลังงานเบื้องหลังสูง › เปิดให้ปูนา</li>
+            <li><b>Huawei · HONOR:</b> การตั้งค่า › แบตเตอรี่ › เปิดแอป › ปูนา › ปิด “จัดการอัตโนมัติ” แล้วเปิดทั้ง 3 ข้อ</li>
+          </ul>
+        </details>
+        <details><summary>อัปเดตเป็นเวอร์ชันใหม่ยังไง ข้อมูลจะหายไหม</summary>
+          <p>ไม่หาย เมื่อมีเวอร์ชันใหม่ แอปจะขึ้นแถบ “🆕 มีเวอร์ชันใหม่” ในหน้าตั้งค่า (เช็ควันละครั้งตอนมีเน็ต) แตะแล้วดาวน์โหลดจากหน้านี้ จากนั้นติดตั้งทับของเดิมได้เลย ไม่ต้องลบแอปก่อน นิสัย ประวัติ และวิดเจ็ตอยู่ครบ</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="ppanel" id="p-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
+      <div class="soon">
+        <span class="soonic" aria-hidden="true">🍎</span>
+        <h3>ปูนาสำหรับ iPhone · เร็ว ๆ นี้</h3>
+        <p>ตอนนี้กำลังทำเวอร์ชัน iPhone อยู่ ระหว่างนี้ใช้ได้บนมือถือ Android ทุกยี่ห้อ</p>
+      </div>
+    </div>
+
+    <div class="qrbox reveal" id="qrbox" hidden>
+      <div id="qr" aria-hidden="true"></div>
+      <p><b>กำลังดูบนคอมพิวเตอร์?</b><br>สแกน QR นี้ด้วยกล้องมือถือ เพื่อเปิดหน้านี้บนมือถือแล้วติดตั้ง</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">คำถามที่พบบ่อย</span><h2>สงสัยอะไร ดูตรงนี้</h2></div>
+    <div class="faq reveal">
+      <details><summary>ทำไมชื่อ “ปูนา”</summary><p>Puna ในภาษาฮาวายแปลว่า “ตาน้ำ” ต้นทางของแม่น้ำทุกสาย นิสัยดีก็เริ่มจากหยดเล็ก ๆ ทุกวันแบบนั้น ส่วนปูนามีหลายขา เหมือนคนที่มีตารางดี ๆ ก็จัดการได้หลายอย่างพร้อมกัน ปูของเราเลยใส่แว่น ตั้งใจวางแผนทุกวัน 🦀👓</p></details>
+      <details><summary>ใช้ฟรีจริงไหม มีโฆษณาหรือเปล่า</summary><p>ฟรีทุกฟีเจอร์ รวมถึงวิดเจ็ตแต่งเอง ไม่มีโฆษณา ไม่มีอะไรต้องจ่าย ของในร้านภารกิจก็แลกด้วย 💪 ที่ได้จากการทำภารกิจเท่านั้น ถ้าชอบแอปและอยากช่วยกัน สนับสนุนได้ตามสะดวกที่ด้านล่าง</p></details>
+      <details><summary>ติดตั้งจาก APK ปลอดภัยไหม ทำไมมือถือเตือน</summary><p>Android จะเตือนทุกครั้งที่ติดตั้งแอปจากนอก Play Store ซึ่งเป็นเรื่องปกติ ขอให้ดาวน์โหลดจากเว็บนี้เท่านั้น แอปไม่ขอสิทธิ์เข้าถึงรายชื่อ รูปภาพ หรือตำแหน่งของคุณ</p></details>
+      <details><summary>เปลี่ยนภาษาได้ไหม</summary><p>ได้ มี 10 ภาษา เปลี่ยนที่ ตั้งค่า › ภาษา · Language ด้านบนสุด แอปจะเปิดใหม่เป็นภาษานั้นทันที วิดเจ็ตและการแจ้งเตือนก็เปลี่ยนตาม ชื่อนิสัยและตารางที่พิมพ์เองจะคงไว้ตามที่พิมพ์</p></details>
+      <details><summary>ข้อมูลของฉันถูกเก็บไว้ที่ไหน</summary><p>นิสัย ตาราง และข้อมูลสุขภาพทั้งหมดเก็บอยู่ในมือถือของคุณเท่านั้น ไม่มีบัญชี ไม่มีเซิร์ฟเวอร์ และไม่มีการส่งข้อมูลเหล่านี้ไปที่ไหน แอปใช้อินเทอร์เน็ตแค่โหลดฟอนต์ตัวอักษรจาก Google Fonts, เช็คว่ามีเวอร์ชันใหม่วันละครั้ง และเปิดฟอร์มเมื่อคุณกดแจ้งปัญหาเอง ถ้าจะเปลี่ยนเครื่อง ไปที่ ตั้งค่า › 💾 สำรองข้อมูล › “ส่งออกไฟล์” แล้วในเครื่องใหม่กด “นำเข้าไฟล์”</p></details>
+      <details><summary>ถ้าลบแอป ข้อมูลจะหายไหม</summary><p>หาย เพราะข้อมูลอยู่ในแอป แนะนำให้ส่งออกข้อมูลเก็บไว้เป็นระยะ ส่วนการอัปเดตเป็นเวอร์ชันใหม่ไม่ทำให้ข้อมูลหาย</p></details>
+      <details><summary>แจ้งเตือนไม่ดัง ทำอย่างไร</summary><p>ตรวจว่าอนุญาตการแจ้งเตือนให้แอปแล้ว และบางยี่ห้อ เช่น Xiaomi, OPPO, vivo, Samsung อาจต้องปิด “ประหยัดแบตเตอรี่” ให้แอปปูนา เพื่อให้เตือนได้ตรงเวลา</p></details>
+      <details><summary>ใส่วิดเจ็ตยังไง</summary><p>ง่ายสุด: ในแอปไปที่ ตั้งค่า › 🧩 วิดเจ็ตหน้าโฮม แล้วกด “➕ เพิ่มลงหน้าโฮม” หรือกดค้างที่ว่างบนหน้าโฮม เลือก “วิดเจ็ต” หา “ปูนา” แล้วลากแบบที่ชอบมาวาง วิดเจ็ต “✨ แต่งเอง” จะเปิดหน้าปรับแต่งให้ทันทีที่วาง มีแบบสำเร็จรูปให้เริ่ม 6 แบบ ภายหลังกดค้างที่วิดเจ็ต › ตั้งค่า เพื่อแก้ได้ทุกเมื่อ</p></details>
+      <details><summary>แชร์แบบวิดเจ็ตให้เพื่อนยังไง</summary><p>เปิดหน้าปรับแต่งของวิดเจ็ต “✨ แต่งเอง” แล้วกด “📤 แชร์” (หรือปุ่ม 📤 ข้างวิดเจ็ตใน ตั้งค่า › วิดเจ็ตหน้าโฮม) ส่งทางแชตได้เลย ฝั่งเพื่อนกดแชร์ข้อความนั้นเข้าแอปปูนา (หรือคัดลอกแล้วไปที่ ตั้งค่า › วิดเจ็ตหน้าโฮม › 📥 ใส่โค้ดจากเพื่อน) แอปจะโชว์หน้าตาวิดเจ็ตพร้อมปุ่ม “เพิ่มลงหน้าโฮม” วางแล้วแบบจากเพื่อนขึ้นทันที นิสัยที่เลือกไว้จะจับคู่จากชื่อนิสัยในเครื่องเพื่อน</p></details>
+      <details><summary>มีเวอร์ชัน iPhone ไหม</summary><p>กำลังทำอยู่ เร็ว ๆ นี้ ตอนนี้ใช้ได้บนมือถือ Android ทุกยี่ห้อ</p></details>
+      <details><summary>อัปเดตแอปยังไง</summary><p>แอปจะบอกเองในหน้าตั้งค่าเมื่อมีเวอร์ชันใหม่ ดาวน์โหลดไฟล์ตัวใหม่จากเว็บนี้ แล้วติดตั้งทับได้เลย ไม่ต้องลบแอปเก่า ข้อมูลอยู่ครบ</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="support" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">สนับสนุน</span><h2>ช่วยให้ปูนาดีขึ้น</h2></div>
+    <div class="support reveal">
+      <div class="card">
+        <div class="ic" aria-hidden="true">💬</div>
+        <h3>แจ้งปัญหา / เสนอไอเดีย</h3>
+        <p>เจอบั๊ก ใช้งานติดขัด หรืออยากได้ฟีเจอร์ไหน บอกเราได้เลย</p>
+        <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfXo0MB0UxMAepXSC7TGF1Mt2mUlNuuUAFb9N0RKHMEk0NfNg/viewform" target="_blank" rel="noopener">เปิดแบบฟอร์ม ↗</a>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true">☕</div>
+        <h3>เลี้ยงกาแฟผู้พัฒนา</h3>
+        <div class="qr">
+          <img src="img/promptpay.svg" alt="QR พร้อมเพย์สำหรับสนับสนุน" width="150" height="150" loading="lazy">
+          <small>สแกนด้วยแอปธนาคารใดก็ได้ แล้วใส่จำนวนเงินเองตามสะดวก ทุกบาทช่วยให้แอปพัฒนาต่อได้ ขอบคุณมากครับ 🙏</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="final reveal">
+  <h2>เริ่มนิสัยแรกของคุณวันนี้</h2>
+  <p>ฟรี ไม่ต้องสมัคร ติดตั้งเสร็จใช้ได้ทันที</p>
+  <a class="btn btn-main" href="#download">ติดตั้งปูนา</a>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28">ปูนา</a>
+    <span>© <span id="yr">2026</span> ปูนา · <a href="#faq">คำถามที่พบบ่อย</a> · <a href="widgets/index.html">ลองวิดเจ็ต</a></span>
+  </div>
+</footer>
+
+<script src="qrcode.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// install tabs: the iPhone tab opens by itself on iPhones/iPads, or when an "iPhone" link is clicked
+const tabs=[...document.querySelectorAll('.ptabs [role=tab]')];
+function pick(id){tabs.forEach(t=>{const on=t.id===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach(t=>t.addEventListener('click',()=>pick(t.id)));
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(isIOS||location.hash==='#ios'){pick('tab-ios');
+  // an APK is no use on an iPhone: the download buttons outside the Android tab lead to the "coming soon" note instead
+  document.querySelectorAll('a[href="download/Puna.apk"]').forEach(a=>{if(a.closest('#p-android'))return;a.href='#download';a.removeAttribute('download');a.lastChild.textContent=' 🍎 iPhone เร็ว ๆ นี้'})}
+document.querySelectorAll('[data-ios]').forEach(a=>a.addEventListener('click',()=>pick('tab-ios')));
+// on a computer: a QR code that opens this page on the phone
+if(!matchMedia('(pointer:coarse)').matches&&typeof qrcode==='function'){try{const q=qrcode(0,'M');q.addData(location.origin+location.pathname+'#download');q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});document.getElementById('qrbox').hidden=false}catch(e){}}
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+</script>
+</body>
+</html>
