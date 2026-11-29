@@ -1,0 +1,18 @@
+Puna (ปูนา) move library · คลังท่าออกกำลังกายของปูนา
+
+1. ภาพเคลื่อนไหวท่าออกกำลังกายทั้งหมดในโฟลเดอร์ anim/ รวมทั้งคำอธิบายวิธีทำ (cues)
+   และท่าที่ขึ้นต้นด้วย p- เป็นผลงานของ Appland.TH (ปูนา) สงวนลิขสิทธิ์ทั้งหมด
+   ห้ามนำไปใช้ คัดลอก แจกจ่าย หรือดัดแปลง ไม่ว่าจะเพื่อการค้าหรือไม่ โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร
+
+   All move animations in anim/, the how-to cues, and the moves whose id starts with p-
+   are © Appland.TH (Puna). All rights reserved. You may not use, copy, redistribute
+   or modify them, commercially or not, without written permission.
+
+2. รายชื่อท่า ชื่อภาษาอื่น กล้ามเนื้อ และอุปกรณ์ ของท่าที่มาจาก wger (ท่าที่ขึ้นต้นด้วย w)
+   มาจาก wger.de (https://wger.de) ภายใต้สัญญาอนุญาต CC BY-SA 3.0 / 4.0 / CC0 ตามที่ระบุในแต่ละท่า
+   รูปและวิดีโอของ wger ลิงก์ไปที่ wger.de โดยตรง ไม่ได้เก็บหรือแก้ไขไว้ที่นี่
+   เครดิตผู้สร้างอยู่ในช่อง "by" ของแต่ละท่าใน index.json
+
+   Exercise names, translations, muscles and equipment for moves whose id starts with w
+   come from wger.de under CC BY-SA 3.0 / 4.0 / CC0 as listed per move. wger pictures and
+   videos are linked from wger.de unchanged and credited in the "by" field of index.json.
