@@ -1,0 +1,145 @@
+{
+ "fmt": 1,
+ "v": "2026-12-14.2008",
+ "themes": {
+  "newyear": {
+   "icon": "🎆",
+   "group": "party",
+   "cost": 300,
+   "light": {
+    "bg": "#FBF7EE",
+    "surface": "#FFFFFF",
+    "fg": "#1E2236",
+    "muted": "#5F6378",
+    "line": "#E6DFCC",
+    "accent": "#9A6E1C",
+    "soft": "#F4EAD2",
+    "sun": "#C0392B",
+    "danger": "#B3261E"
+   },
+   "dark": {
+    "bg": "#12142A",
+    "surface": "#1B1E38",
+    "fg": "#F3EEDF",
+    "muted": "#B5B2A6",
+    "line": "#2E3250",
+    "accent": "#E3B85A",
+    "soft": "#2E2A1E",
+    "sun": "#E57373",
+    "danger": "#EF6B6B"
+   },
+   "look": {
+    "fonts": [
+     "Mitr:wght@400;600"
+    ],
+    "display": "\"Mitr\",\"IBM Plex Sans Thai\",system-ui,sans-serif",
+    "r": 16,
+    "bg": "radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1.2px,transparent 1.9px)",
+    "bgs": "22px 22px"
+   },
+   "name": "New Year",
+   "th": "ปีใหม่"
+  }
+ },
+ "voices": [],
+ "quests": [
+  {
+   "id": "ny-note",
+   "t": "e",
+   "m": "note",
+   "from": "2026-12-26",
+   "to": "2027-01-07",
+   "txt": "ปีใหม่ใกล้แล้ว: เขียนบันทึกวันนี้ว่าปีหน้าอยากเริ่มนิสัยอะไร"
+  },
+  {
+   "id": "ny-hit",
+   "t": "m",
+   "m": "hit",
+   "from": "2026-12-28",
+   "to": "2026-12-31",
+   "txt": "ส่งท้ายปี: ทำ {h} ให้ถึงเป้า"
+  },
+  {
+   "id": "ny-first",
+   "t": "h",
+   "m": "allBy",
+   "times": [
+    "18:00",
+    "20:00"
+   ],
+   "from": "2027-01-01",
+   "to": "2027-01-01",
+   "txt": "วันแรกของปี: ทำครบทุกนิสัยก่อน {t} น."
+  }
+ ],
+ "monthly": [
+  {
+   "id": "ny-jan",
+   "m": "allDays",
+   "f": [
+    0.3,
+    0.5
+   ],
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "txt": "เริ่มปีให้ดี: ทำครบทุกนิสัยรวม {n} วันในเดือนมกราคม"
+  }
+ ],
+ "i18n": {
+  "ปีใหม่": {
+   "en": "New Year",
+   "zh": "新年",
+   "es": "Año Nuevo",
+   "hi": "नया साल",
+   "ar": "السنة الجديدة",
+   "pt": "Ano Novo",
+   "ru": "Новый год",
+   "ja": "新年",
+   "fr": "Nouvelle année"
+  },
+  "ปีใหม่ใกล้แล้ว: เขียนบันทึกวันนี้ว่าปีหน้าอยากเริ่มนิสัยอะไร": {
+   "en": "New Year is close: write in today's note which habit you want to start next year",
+   "zh": "新年即将来临：在今天的便条中写下你明年想开始的习惯",
+   "es": "Se acerca el año nuevo: escribe en la nota de hoy qué hábito quieres empezar el año que viene",
+   "hi": "नया साल करीब है: आज के नोट में लिखें कि आप अगले साल कौन सी आदत शुरू करना चाहते हैं",
+   "ar": "اقترب العام الجديد: اكتب في مذكرة اليوم ما هي العادة التي تريد أن تبدأها في العام المقبل",
+   "pt": "O Ano Novo está próximo: escreva na nota de hoje qual hábito você deseja iniciar no próximo ano",
+   "ru": "Новый год уже близко: напишите в сегодняшней заметке, какую привычку вы хотите завести в следующем году",
+   "ja": "新年が近づいています。来年始めたい習慣を今日のノートに書いてください",
+   "fr": "La nouvelle année approche : écrivez dans la note d'aujourd'hui quelle habitude vous souhaitez prendre l'année prochaine"
+  },
+  "ส่งท้ายปี: ทำ {0} ให้ถึงเป้า": {
+   "en": "Year-end push: reach the goal for {0}",
+   "zh": "年终冲刺：达成 {0} 的目标",
+   "es": "Esfuerzo de fin de año: alcanza la meta de {0}",
+   "hi": "वर्षांत प्रयास: {0} के लिए लक्ष्य तक पहुंचें",
+   "ar": "دفعة نهاية العام: الوصول إلى الهدف {0}",
+   "pt": "Reta final do ano: alcance a meta de {0}",
+   "ru": "Рывок в конце года: выполните цель по {0}",
+   "ja": "年末の追い込み：{0} の目標を達成しよう",
+   "fr": "Dernier effort de l'année : atteignez l'objectif de {0}"
+  },
+  "วันแรกของปี: ทำครบทุกนิสัยก่อน {0} น.": {
+   "en": "First day of the year: finish every habit before {0}",
+   "zh": "新年第一天：在{0}之前完成所有习惯",
+   "es": "Primer día del año: terminar todos los hábitos antes del {0}",
+   "hi": "साल का पहला दिन: हर आदत को {0} से पहले ख़त्म करें",
+   "ar": "اليوم الأول من العام: أنهي كل عادة قبل {0}",
+   "pt": "Primeiro dia do ano: termine todos os hábitos antes de {0}",
+   "ru": "Первый день года: завершите каждую привычку до {0}",
+   "ja": "年の最初の日：{0} までにすべての習慣を達成しよう",
+   "fr": "Premier jour de l'année : terminez chaque habitude avant le {0}"
+  },
+  "เริ่มปีให้ดี: ทำครบทุกนิสัยรวม {0} วันในเดือนมกราคม": {
+   "en": "Start the year well: finish every habit on {0} days in January",
+   "zh": "好好开启新年：在一月里有 {0} 天完成所有习惯",
+   "es": "Empieza bien el año: termina todos los hábitos en {0} días de enero",
+   "hi": "साल की अच्छी शुरुआत करें: हर आदत को जनवरी के {0} दिनों में ख़त्म करें",
+   "ar": "ابدأ العام بقوة: أكمل كل عاداتك في {0} يومًا خلال يناير",
+   "pt": "Comece bem o ano: termine todos os hábitos em {0} dias de janeiro",
+   "ru": "Хорошее начало года: выполните все привычки за {0} дн. в январе",
+   "ja": "良い一年のスタート：1月中に、すべての習慣を達成した日を{0}日つくろう",
+   "fr": "Bien commencer l'année : terminez toutes vos habitudes pendant {0} jours en janvier"
+  }
+ }
+}
