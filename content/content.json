@@ -1,11 +1,12 @@
 {
  "fmt": 1,
- "v": "2026-12-14.2008",
+ "v": "2026-12-15.0030",
  "themes": {
   "newyear": {
    "icon": "🎆",
    "group": "party",
-   "cost": 300,
+   "code": true,
+   "until": "2027-01-30",
    "light": {
     "bg": "#FBF7EE",
     "surface": "#FFFFFF",
@@ -37,8 +38,91 @@
     "bg": "radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1.2px,transparent 1.9px)",
     "bgs": "22px 22px"
    },
+   "need": 2,
    "name": "New Year",
    "th": "ปีใหม่"
+  },
+  "valentine": {
+   "icon": "💝",
+   "group": "party",
+   "cost": 300,
+   "from": "2027-02-01",
+   "until": "2027-02-28",
+   "light": {
+    "bg": "#FFF5F7",
+    "surface": "#FFFFFF",
+    "fg": "#2A1A22",
+    "muted": "#6E5660",
+    "line": "#F2D6DF",
+    "accent": "#B0305A",
+    "soft": "#FADCE6",
+    "sun": "#B85F12",
+    "danger": "#B3261E"
+   },
+   "dark": {
+    "bg": "#1E1218",
+    "surface": "#2A1A22",
+    "fg": "#F7E9EE",
+    "muted": "#C2A8B3",
+    "line": "#43303A",
+    "accent": "#F07FA3",
+    "soft": "#3E2430",
+    "sun": "#E9A35B",
+    "danger": "#EF6B6B"
+   },
+   "look": {
+    "fonts": [
+     "Mali:wght@400;600"
+    ],
+    "display": "\"Mali\",\"IBM Plex Sans Thai\",system-ui,sans-serif",
+    "r": 20,
+    "bg": "radial-gradient(color-mix(in srgb,var(--accent) 16%,transparent) 1.4px,transparent 2px)",
+    "bgs": "20px 20px"
+   },
+   "need": 2,
+   "name": "Valentine's",
+   "th": "วาเลนไทน์"
+  },
+  "songkran": {
+   "icon": "💦",
+   "group": "party",
+   "cost": 300,
+   "from": "2027-04-01",
+   "until": "2027-04-30",
+   "light": {
+    "bg": "#F2FAFD",
+    "surface": "#FFFFFF",
+    "fg": "#10283A",
+    "muted": "#4E6878",
+    "line": "#CFE6F0",
+    "accent": "#0B6E99",
+    "soft": "#D6EEF8",
+    "sun": "#B85F12",
+    "danger": "#B3261E"
+   },
+   "dark": {
+    "bg": "#0B1A24",
+    "surface": "#122633",
+    "fg": "#E6F4FA",
+    "muted": "#9DB8C6",
+    "line": "#22404F",
+    "accent": "#4FC3E8",
+    "soft": "#173847",
+    "sun": "#F0A060",
+    "danger": "#EF6B6B"
+   },
+   "look": {
+    "fonts": [
+     "Kanit:wght@400;600"
+    ],
+    "display": "\"Kanit\",\"IBM Plex Sans Thai\",system-ui,sans-serif",
+    "r": 18,
+    "bg": "radial-gradient(color-mix(in srgb,var(--accent) 18%,transparent) 1.5px,transparent 2.2px)",
+    "bgs": "18px 18px"
+   },
+   "need": 2,
+   "name": "Songkran",
+   "th": "สงกรานต์"
   }
  },
  "voices": [],
@@ -70,6 +154,66 @@
    "from": "2027-01-01",
    "to": "2027-01-01",
    "txt": "วันแรกของปี: ทำครบทุกนิสัยก่อน {t} น."
+  },
+  {
+   "id": "val-note",
+   "t": "e",
+   "m": "note",
+   "from": "2027-02-12",
+   "to": "2027-02-14",
+   "txt": "วาเลนไทน์: เขียนบันทึกวันนี้ถึงคนที่อยากขอบคุณ 1 คน"
+  },
+  {
+   "id": "val-mood",
+   "t": "e",
+   "m": "mood",
+   "from": "2027-02-14",
+   "to": "2027-02-14",
+   "txt": "วันแห่งความรัก: เลือกอารมณ์วันนี้ ใจเป็นยังไงบ้าง"
+  },
+  {
+   "id": "val-all",
+   "t": "h",
+   "m": "allBy",
+   "times": [
+    "20:00",
+    "21:00"
+   ],
+   "from": "2027-02-14",
+   "to": "2027-02-14",
+   "txt": "รักตัวเองในวันแห่งความรัก: ทำครบทุกนิสัยก่อน {t} น."
+  },
+  {
+   "id": "sk-touch",
+   "t": "e",
+   "m": "touch",
+   "from": "2027-04-12",
+   "to": "2027-04-16",
+   "txt": "หยุดยาวสงกรานต์: อย่าลืม {h} อย่างน้อย 1 ครั้ง"
+  },
+  {
+   "id": "sk-sleep",
+   "t": "m",
+   "m": "sleepH",
+   "n": [
+    7,
+    8
+   ],
+   "from": "2027-04-12",
+   "to": "2027-04-16",
+   "txt": "เล่นน้ำมาเหนื่อย: นอนให้ได้ {n} ชั่วโมง"
+  },
+  {
+   "id": "sk-plan",
+   "t": "m",
+   "m": "planTmr",
+   "n": [
+    1,
+    2
+   ],
+   "from": "2027-04-10",
+   "to": "2027-04-15",
+   "txt": "เตรียมสงกรานต์: ใส่แผนของพรุ่งนี้ {n} อย่าง (เที่ยวไหน รดน้ำดำหัวใคร)"
   }
  ],
  "monthly": [
@@ -83,6 +227,38 @@
    "from": "2027-01-01",
    "to": "2027-01-31",
    "txt": "เริ่มปีให้ดี: ทำครบทุกนิสัยรวม {n} วันในเดือนมกราคม"
+  },
+  {
+   "id": "val-feb",
+   "m": "moodDays",
+   "f": [
+    0.5,
+    0.7
+   ],
+   "from": "2027-02-01",
+   "to": "2027-02-28",
+   "txt": "เดือนแห่งความรัก: ใส่ใจตัวเองด้วยการเลือกอารมณ์ {n} วันในเดือนกุมภาพันธ์"
+  },
+  {
+   "id": "sk-apr",
+   "m": "allDays",
+   "f": [
+    0.3,
+    0.5
+   ],
+   "from": "2027-04-01",
+   "to": "2027-04-30",
+   "txt": "สงกรานต์ไม่หยุดดี: ทำครบทุกนิสัยรวม {n} วันในเดือนเมษายน"
+  }
+ ],
+ "gifts": [],
+ "codes": [
+  {
+   "h": 1610442301,
+   "give": [
+    "th-newyear"
+   ],
+   "to": "2027-01-30"
   }
  ],
  "i18n": {
@@ -96,6 +272,28 @@
    "ru": "Новый год",
    "ja": "新年",
    "fr": "Nouvelle année"
+  },
+  "วาเลนไทน์": {
+   "en": "Valentine's",
+   "zh": "情人节",
+   "es": "San Valentin",
+   "hi": "वैलेंटाइन",
+   "ar": "عيد الحب",
+   "pt": "Dia dos Namorados",
+   "ru": "Валентина",
+   "ja": "バレンタイン",
+   "fr": "Saint-Valentin"
+  },
+  "สงกรานต์": {
+   "en": "Songkran",
+   "zh": "泼水节",
+   "es": "Songkran",
+   "hi": "सोनक्रान",
+   "ar": "سونجكران",
+   "pt": "Songkran",
+   "ru": "Сонгкран",
+   "ja": "ソンクラーン",
+   "fr": "Songkran"
   },
   "ปีใหม่ใกล้แล้ว: เขียนบันทึกวันนี้ว่าปีหน้าอยากเริ่มนิสัยอะไร": {
    "en": "New Year is close: write in today's note which habit you want to start next year",
@@ -130,6 +328,72 @@
    "ja": "年の最初の日：{0} までにすべての習慣を達成しよう",
    "fr": "Premier jour de l'année : terminez chaque habitude avant le {0}"
   },
+  "วาเลนไทน์: เขียนบันทึกวันนี้ถึงคนที่อยากขอบคุณ 1 คน": {
+   "en": "Valentine's: in today's note, write about one person you want to thank",
+   "zh": "情人节：在今天的便条中，写下您要感谢的一个人",
+   "es": "San Valentín: en la nota de hoy, escribe sobre una persona a la que quieras agradecer",
+   "hi": "वैलेंटाइन: आज के नोट में उस व्यक्ति के बारे में लिखें जिसे आप धन्यवाद देना चाहते हैं",
+   "ar": "عيد الحب: في مذكرة اليوم، اكتب عن شخص واحد تريد شكره",
+   "pt": "Dia dos Namorados: na nota de hoje, escreva sobre uma pessoa a quem você deseja agradecer",
+   "ru": "День святого Валентина: в сегодняшней заметке напиши об одном человеке, которого хочешь поблагодарить.",
+   "ja": "バレンタイン: 今日のメモに、感謝したい人について書きます",
+   "fr": "Saint-Valentin : dans le message d'aujourd'hui, écrivez à propos d'une personne que vous souhaitez remercier"
+  },
+  "วันแห่งความรัก: เลือกอารมณ์วันนี้ ใจเป็นยังไงบ้าง": {
+   "en": "Valentine's Day: pick today's mood. How is your heart doing?",
+   "zh": "情人节：选一下今天的心情，你的心情怎么样？",
+   "es": "Día de San Valentín: elige el estado de ánimo de hoy. ¿Cómo está tu corazón?",
+   "hi": "वैलेंटाइन डे: आज का मूड चुनें। आपका दिल कैसा चल रहा है?",
+   "ar": "عيد الحب: اختر مزاج اليوم. كيف حال قلبك؟",
+   "pt": "Dia dos Namorados: escolha o clima de hoje. Como está seu coração?",
+   "ru": "День святого Валентина: выберите сегодняшнее настроение. Как поживает твое сердце?",
+   "ja": "バレンタインデー：今日の気分を選ぼう。心の調子はどう？",
+   "fr": "Saint-Valentin : choisissez l'ambiance du jour. Comment va ton cœur ?"
+  },
+  "รักตัวเองในวันแห่งความรัก: ทำครบทุกนิสัยก่อน {0} น.": {
+   "en": "Love yourself on Valentine's Day: finish every habit before {0}",
+   "zh": "情人节爱自己：在{0}之前完成所有习惯",
+   "es": "Ámate a ti mismo en San Valentín: termina todos los hábitos antes {0}",
+   "hi": "वैलेंटाइन डे पर खुद से करें प्यार: इससे पहले खत्म कर लें हर आदत {0}",
+   "ar": "أحبّ نفسك في عيد الحب: أكمل كل عاداتك قبل {0}",
+   "pt": "Ame-se no Dia dos Namorados: termine todos os hábitos antes de {0}",
+   "ru": "Полюбите себя в День святого Валентина: избавьтесь от каждой привычки раньше, чем {0}",
+   "ja": "バレンタインは自分を大切に：{0} までにすべての習慣を達成しよう",
+   "fr": "Aimez-vous le jour de la Saint-Valentin : terminez chaque habitude avant {0}"
+  },
+  "หยุดยาวสงกรานต์: อย่าลืม {0} อย่างน้อย 1 ครั้ง": {
+   "en": "Songkran holiday: don't forget {0}, at least once",
+   "zh": "泼水节假期：不要忘记 {0}，至少一次",
+   "es": "Vacaciones de Songkran: no olvides {0}, al menos una vez",
+   "hi": "सोंगक्रान अवकाश: {0} को कम से कम एक बार न भूलें",
+   "ar": "عطلة سونغكران: لا تنسوا {0}، مرة واحدة على الأقل",
+   "pt": "Feriado Songkran: não esqueça {0}, pelo menos uma vez",
+   "ru": "Праздник Сонгкран: не забудь {0}, хотя бы раз",
+   "ja": "ソンクラーン休暇: {0} を少なくとも 1 回は忘れないでください",
+   "fr": "Vacances à Songkran : n'oubliez pas {0}, au moins une fois"
+  },
+  "เล่นน้ำมาเหนื่อย: นอนให้ได้ {0} ชั่วโมง": {
+   "en": "Tired from the water fights: sleep {0} hours",
+   "zh": "打水仗累了：睡 {0} 小时",
+   "es": "Cansado de las peleas de agua: dormir {0} horas",
+   "hi": "पानी की लड़ाई से थक गया: नींद {0} घंटे",
+   "ar": "متعب من رشّ الماء؟ نَم {0} ساعات",
+   "pt": "Cansado das brigas de água: durma {0} horas",
+   "ru": "Устали от водных боев: спите {0} часов.",
+   "ja": "水かけ祭りで疲れたら：{0} 時間眠ろう",
+   "fr": "Fatigué des combats d'eau : dormir {0} heures"
+  },
+  "เตรียมสงกรานต์: ใส่แผนของพรุ่งนี้ {0} อย่าง (เที่ยวไหน รดน้ำดำหัวใคร)": {
+   "en": "Get ready for Songkran: add {0} plans for tomorrow (where to go, who to visit)",
+   "zh": "为泼水节做好准备：添加明天的 {0} 计划（去哪里、拜访谁）",
+   "es": "Prepárese para Songkran: agregue {0} planes para mañana (dónde ir, a quién visitar)",
+   "hi": "सोंगक्रान के लिए तैयार हो जाएँ: कल के लिए {0} योजनाएँ जोड़ें (कहाँ जाना है, किससे मिलना है)",
+   "ar": "الاستعداد لسونغكران: أضف {0} خطط للغد (إلى أين تذهب ومن ستزور)",
+   "pt": "Prepare-se para Songkran: adicione {0} planos para amanhã (onde ir, quem visitar)",
+   "ru": "Готовьтесь к Сонгкрану: добавьте {0} планов на завтра (куда пойти, кого посетить)",
+   "ja": "ソンクラーンの準備をしましょう: 明日の計画を {0} 追加します (どこに行くか、誰を訪問するか)",
+   "fr": "Préparez-vous pour Songkran : ajoutez {0} projets pour demain (où aller, qui visiter)"
+  },
   "เริ่มปีให้ดี: ทำครบทุกนิสัยรวม {0} วันในเดือนมกราคม": {
    "en": "Start the year well: finish every habit on {0} days in January",
    "zh": "好好开启新年：在一月里有 {0} 天完成所有习惯",
@@ -140,6 +404,28 @@
    "ru": "Хорошее начало года: выполните все привычки за {0} дн. в январе",
    "ja": "良い一年のスタート：1月中に、すべての習慣を達成した日を{0}日つくろう",
    "fr": "Bien commencer l'année : terminez toutes vos habitudes pendant {0} jours en janvier"
+  },
+  "เดือนแห่งความรัก: ใส่ใจตัวเองด้วยการเลือกอารมณ์ {0} วันในเดือนกุมภาพันธ์": {
+   "en": "Month of love: look after yourself by picking your mood on {0} days in February",
+   "zh": "爱情月：在二月的{0}天选择心情来照顾自己",
+   "es": "Mes del amor: cuídate eligiendo tu estado de ánimo los {0} días de febrero",
+   "hi": "प्यार का महीना: फरवरी के {0} दिनों में अपना मूड चुनकर अपना ख्याल रखें",
+   "ar": "شهر الحب: اعتني بنفسك من خلال اختيار حالتك المزاجية في {0} من أيام شهر فبراير",
+   "pt": "Mês do amor: cuide de si escolhendo seu humor nos {0} dias de fevereiro",
+   "ru": "Месяц любви: позаботьтесь о себе, выбрав свое настроение в {0} дней февраля",
+   "ja": "愛の月：2月中に{0}日、気分を記録して自分をいたわろう",
+   "fr": "Mois de l'amour : prenez soin de vous en choisissant votre humeur les {0} jours de février"
+  },
+  "สงกรานต์ไม่หยุดดี: ทำครบทุกนิสัยรวม {0} วันในเดือนเมษายน": {
+   "en": "Keep going through Songkran: finish every habit on {0} days in April",
+   "zh": "泼水节也不停：在四月里有 {0} 天完成所有习惯",
+   "es": "Continúe con Songkran: termine todos los hábitos en {0} días de abril",
+   "hi": "सोंगक्रान से गुजरते रहें: अप्रैल में {0} दिनों में हर आदत खत्म करें",
+   "ar": "واصل خلال سونغكران: أكمل كل عاداتك في {0} يومًا في أبريل",
+   "pt": "Continue em Songkran: termine todos os hábitos em {0} dias de abril",
+   "ru": "Продолжайте проходить Сонгкран: завершите каждую привычку в {0} дней в апреле.",
+   "ja": "ソンクラーンも続けよう：4月中に、すべての習慣を達成した日を{0}日つくろう",
+   "fr": "Continuez à travers Songkran : terminez chaque habitude les {0} jours en avril"
   }
  }
 }
