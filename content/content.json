@@ -1,6 +1,6 @@
 {
  "fmt": 1,
- "v": "2026-12-15.0030",
+ "v": "2026-12-16.0351",
  "themes": {
   "newyear": {
    "icon": "🎆",
@@ -30,6 +30,7 @@
     "danger": "#EF6B6B"
    },
    "look": {
+    "lay": "glass",
     "fonts": [
      "Mitr:wght@400;600"
     ],
@@ -71,6 +72,7 @@
     "danger": "#EF6B6B"
    },
    "look": {
+    "lay": "bubble",
     "fonts": [
      "Mali:wght@400;600"
     ],
@@ -112,6 +114,7 @@
     "danger": "#EF6B6B"
    },
    "look": {
+    "lay": "tiles",
     "fonts": [
      "Kanit:wght@400;600"
     ],
