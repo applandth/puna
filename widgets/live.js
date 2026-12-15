@@ -454,6 +454,15 @@ const LIVE = (() => {
     root.innerHTML = ''; root.className = 'lw'; root.style.width = w + 'px'; root.style.height = h + 'px'; root.style.background = css(p.bg);
     const inner = E('div', 'lw-slots'); root.append(inner);
     const innerW = w - 8, avail = h - 8, adds = cfg.add !== false, slots = cfg.slots || [];
+    // free layout (WidgetUi.customFree): each piece at x, y, w, h out of G × G steps, 2 dp from its neighbours
+    const G = 24, rectOf = s => s.x != null && s.w > 0 && s.h > 0 && s.x + s.w <= G && s.y + s.h <= G ? [s.x, s.y, s.w, s.h] : null;
+    if (cfg.free && slots.length && slots.some(rectOf)) {
+      const gap = 2, place = (r, fill) => { const l = innerW * r[0] / G + (r[0] > 0 ? gap : 0), tp = avail * r[1] / G + (r[1] > 0 ? gap : 0),
+          rt = innerW * (r[0] + r[2]) / G - (r[0] + r[2] < G ? gap : 0), bt = avail * (r[1] + r[3]) / G - (r[1] + r[3] < G ? gap : 0);
+        const host = E('div', 'lw-slot', `position:absolute;left:${l}px;top:${tp}px`); inner.append(host); fill(host, Math.max(8, rt - l), Math.max(8, bt - tp)); };
+      slots.forEach(s => { const r = rectOf(s); if (r) place(r, (host, pw, ph) => slotInto(host, pw, ph, s, cfg, p)); });
+      return;
+    }
     // pieces flow left to right in home-screen columns; a piece set to n columns takes n of them (cols 0 = the whole row)
     const gcols = Math.max(1, Math.round((w + 16) / 80)), cellW = innerW / gcols;
     const minW = s => ({ habit: 56, streak: 56, ring: 60, period: 60, heat: 96, cal: 96, cheer: 96 }[s.t] || 108);
@@ -504,6 +513,7 @@ const LIVE = (() => {
     if (o.slots) o.slots = cfg.slots.map(s => PACK[s.t] + (s.rows >= 1 && s.rows <= 3 ? s.rows : '') + (s.show != null && SHOW0[s.t] != null && s.show !== SHOW0[s.t] ? '~' + s.show : '') +
       (s.id && HAB[s.id] ? '@' + HAB[s.id].name : '') + (s.half ? '/' : '') + (s.cols >= 1 && s.cols <= 5 ? '*' + s.cols : ''));
     if (o.ids) o.ids = o.ids.map(id => HAB[id] && '@' + HAB[id].name).filter(Boolean);
+    if (cfg.free) { o.free = true; o.pos = (cfg.slots || []).map(s => s.x != null && s.w ? [s.x, s.y, s.w, s.h].join('.') : ''); } else delete o.free;
     return 'HL1-' + b64u(await pipe(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream('deflate-raw')));
   }
   async function importCode(text) {
@@ -511,15 +521,17 @@ const LIVE = (() => {
     let o; try { o = JSON.parse(new TextDecoder().decode(await pipe(unb64u(m[0].slice(4)), new DecompressionStream('deflate-raw')))); } catch (e) { return { error: 'โค้ดไม่ถูกต้อง' }; }
     if (o.k !== 'C') return { error: 'โค้ดนี้เป็นของวิดเจ็ตมาตรฐาน ใช้กับ “แต่งเอง” ได้เฉพาะในแอป' };
     const missing = [], byName = n => { const h = HABITS.find(x => x.name.trim().toLowerCase() === n.trim().toLowerCase()); if (!h) missing.push(n); return h && h.id; };
+    const pos = Array.isArray(o.pos) ? o.pos : []; delete o.pos;
     const cfg = DEFAULTS(); delete o.k; Object.assign(cfg, o);
-    if (Array.isArray(o.slots)) cfg.slots = o.slots.map(s => {
-      if (typeof s !== 'string') return s;
+    const withPos = (s, i) => { const q = String(pos[i] || '').split('.').map(Number); if (s && q.length === 4 && q.every(Number.isFinite)) Object.assign(s, { x: q[0], y: q[1], w: q[2], h: q[3] }); return s; };
+    if (Array.isArray(o.slots)) cfg.slots = o.slots.map((s, i) => withPos((() => {
+      if (typeof s !== 'string') return Object.assign({}, s);
       const m = SLOT.exec(s); if (!m) return null; const t = Object.keys(PACK).find(k => PACK[k] === m[1]); if (!t) return null;
       const out = { t }; if (m[2]) out.rows = +m[2]; if (m[3] != null) out.show = m[3];
       if (m[4]) { const id = byName(m[4].slice(1)); if (id) out.id = id; else if (t === 'habit' || t === 'streak') return null; }
       if (m[5]) out.half = true; if (m[6]) out.cols = +m[6];
       return out;
-    }).filter(Boolean);
+    })(), i)).filter(Boolean);
     if (Array.isArray(o.ids)) cfg.ids = o.ids.map(n => byName(String(n).replace(/^@/, ''))).filter(Boolean);
     return { cfg, missing: [...new Set(missing)] };
   }
