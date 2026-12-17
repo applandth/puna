@@ -155,6 +155,17 @@ section{padding:88px 0}
 .themes figcaption{margin-top:12px;font-weight:500;color:var(--muted)}
 .themes .phone{padding:7px;border-radius:32px}.themes .phone img{border-radius:26px}.themes .phone::after{top:14px;width:8px;height:8px;margin-left:-4px}
 @media (max-width:860px){.themes{grid-template-columns:repeat(2,1fr)}}
+.new{background:var(--soft)}
+.newbig{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-bottom:18px}
+.newbig h3,.newgrid h3{font-size:1.2rem;margin-bottom:10px}
+.wt{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wt figure{margin:0;text-align:center}.wt img{width:100%;height:auto}.wt figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}
+.newgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.newgrid article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:18px}
+.newgrid .phone{width:min(210px,100%);margin:0 auto;border-radius:30px;padding:6px;box-shadow:0 8px 22px rgb(0 0 0 / .18)}.newgrid .phone img{border-radius:24px}.newgrid .phone::after{display:none}
+.newgrid .ticks,.newbig .ticks{margin:0;font-size:.97rem}
+@media (max-width:980px){.newgrid{grid-template-columns:1fr 1fr}.newbig{grid-template-columns:1fr}}
+@media (max-width:560px){.newgrid{grid-template-columns:1fr}.newgrid article{flex-direction:row;align-items:flex-start;padding:14px;gap:14px}.newgrid .phone{width:118px;flex:none;margin:0;border-radius:20px;padding:4px}.newgrid .phone img{border-radius:16px}.newbig{padding:18px}.wt{gap:10px}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:40px}
 .chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.95rem}
 
@@ -237,6 +248,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34">ปูนา</a>
     <ul>
+      <li><a href="#new">มีอะไรใหม่</a></li>
       <li><a href="#features">ฟีเจอร์</a></li>
       <li><a href="#widgets">วิดเจ็ต</a></li>
       <li><a href="#themes">ธีม</a></li>
@@ -261,7 +273,7 @@ footer a{color:var(--muted)}
         </a>
         <a class="btn btn-ghost" href="#download" data-ios>🍎 iPhone เร็ว ๆ นี้</a>
       </div>
-      <p class="meta">เวอร์ชัน 1.11.0 · ขนาด 1.96 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
+      <p class="meta">เวอร์ชัน 1.12.0 · ขนาด 1.98 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
     </div>
     <div class="hero-art">
       <div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้ของแอปปูนา แสดงนิสัยที่ต้องทำ ตารางงาน และความคืบหน้าวันนี้" width="390" height="844" fetchpriority="high"></div>
@@ -280,6 +292,32 @@ footer a{color:var(--muted)}
     <li><span class="ic" aria-hidden="true">🗣️</span>ภาษาไทยทั้งแอป</li>
   </ul>
 </div>
+
+<section id="new" class="new">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">🆕 มีอะไรใหม่</span>
+      <h2>ของใหม่ในปูนา</h2>
+      <p>เพิ่มเข้ามาในเวอร์ชัน 1.5–1.12 (ธันวาคม 2569)</p>
+    </div>
+    <article class="newbig reveal">
+      <div>
+        <h3>🖼️ วิดเจ็ตใช้หน้าตาเดียวกับธีม</h3>
+        <ul class="ticks"><li>ขอบ เงา มุม และลวดลายเหมือนในแอป ไม่ใช่แค่สี</li><li>ใช้ได้กับวิดเจ็ตทั้ง 9 แบบ ทั้งสว่างและมืด</li><li>เลือกธีมให้แต่ละวิดเจ็ตแยกกันได้</li></ul>
+      </div>
+      <div class="wt"><figure><img src="img/wt-retro.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม เรโทร" width="608" height="544" loading="lazy"><figcaption>เรโทร</figcaption></figure><figure><img src="img/wt-popart.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม ป๊อปอาร์ต" width="608" height="544" loading="lazy"><figcaption>ป๊อปอาร์ต</figcaption></figure><figure><img src="img/wt-cyberpunk.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม ไซเบอร์พังก์" width="608" height="544" loading="lazy"><figcaption>ไซเบอร์พังก์</figcaption></figure><figure><img src="img/wt-vintage.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม วินเทจ" width="608" height="544" loading="lazy"><figcaption>วินเทจ</figcaption></figure></div>
+    </article>
+    <div class="newgrid reveal">
+      <article><div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้แบบใหม่ เรียบและอ่านง่าย" width="390" height="844" loading="lazy"></div><div><h3>หน้าตาใหม่</h3><ul class="ticks"><li>เรียบขึ้น ตัวอักษรใหม่ ไอคอนแบบเส้น</li><li>5 แท็บ: วันนี้ ปฏิทิน ออกกำลัง สุขภาพ ฉัน</li></ul></div></article>
+      <article><div class="phone"><img src="img/screen-if.webp" alt="หน้า IF บอกว่าตอนนี้กินได้และเหลือเวลาเท่าไร" width="390" height="844" loading="lazy"></div><div><h3>⏳ IF กินเป็นเวลา</h3><ul class="ticks"><li>บอกว่าตอนนี้กินได้ไหม และเหลืออีกกี่ชั่วโมง</li><li>ลากแถบบนกราฟเพื่อปรับเวลากิน</li><li>มีโหมดอดอาหารดื่มแต่น้ำ และอดอาหารแบบยาว</li></ul></div></article>
+      <article><div class="phone"><img src="img/screen-edit.webp" alt="โหมดแต่งบนหน้าจริง มีแผงตัวเลือกด้านข้าง" width="390" height="844" loading="lazy"></div><div><h3>✏️ แต่งบนหน้าจริง</h3><ul class="ticks"><li>เปลี่ยนฟอนต์ ขอบ เงา มุม ลาย แล้วเห็นผลทันที</li><li>รูปแบบหน้า 9 แบบ</li></ul></div></article>
+      <article><div class="phone"><img src="img/screen-shop.webp" alt="ร้านค้าแลกธีมและของแต่ง" width="390" height="844" loading="lazy"></div><div><h3>🛒 ร้านค้าแบบใหม่</h3><ul class="ticks"><li>แยกหมวด เรียงราคา เห็นภาพก่อนแลก</li><li>แลกด้วย 💪 จากภารกิจ ไม่ใช้เงินจริง</li></ul></div></article>
+    </div>
+    <div class="chips reveal">
+      <span>🔄 อัปเดตในแอป ไม่ต้องกลับมาที่เว็บ</span><span>⏱️ จับเวลาโฟกัส</span><span>😊 ดูว่าอะไรทำให้อารมณ์ดี</span><span>🎉 สรุปทั้งปีเป็นรูป</span><span>💾 สำรองข้อมูลให้เองทุกสัปดาห์</span><span>📝 เขียนโน้ตได้หลายครั้งต่อวัน</span>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">
@@ -322,7 +360,7 @@ footer a{color:var(--muted)}
 
     <article class="feature reveal">
       <div>
-        <span class="eyebrow">🗓️ ตาราง</span>
+        <span class="eyebrow">🗓️ ปฏิทิน</span>
         <h3>งาน กิจกรรม นัดหมาย ครบในที่เดียว</h3>
         <p>จดสิ่งที่ต้องทำไว้คู่กับนิสัย จะได้เห็นภาพรวมของทั้งวัน</p>
         <ul class="ticks">
@@ -381,7 +419,7 @@ footer a{color:var(--muted)}
 
     <article class="feature reveal">
       <div>
-        <span class="eyebrow">🏋️ ออกกำลังกาย · ใหม่</span>
+        <span class="eyebrow">🏋️ ออกกำลังกาย</span>
         <h3>มีตาราง มีท่า มีคนพาเล่น</h3>
         <p>จัดตารางออกกำลังกายว่าวันไหนเล่นท่าอะไร กี่เซต กี่ครั้ง แล้วกด ▶ เริ่ม แอปพาเล่นทีละท่า</p>
         <ul class="ticks">
@@ -397,7 +435,7 @@ footer a{color:var(--muted)}
 
     <article class="feature reveal">
       <div>
-        <span class="eyebrow">✨ ให้ AI ช่วยจัด · ใหม่</span>
+        <span class="eyebrow">✨ ให้ AI ช่วยจัด</span>
         <h3>ไม่ต้องจัดตารางเอง ให้ AI ที่คุณใช้ทำให้</h3>
         <p>บอกสิ่งที่อยากได้ เช่น “ตารางออกกำลังกายที่บ้าน 30 นาที จันทร์ พุธ ศุกร์” แอปเตรียมคำถามที่ละเอียดให้ เอาไปถาม ChatGPT, Gemini หรือ Claude แล้ววางคำตอบกลับมา</p>
         <ul class="ticks">
@@ -455,7 +493,7 @@ footer a{color:var(--muted)}
     <div class="head reveal">
       <span class="eyebrow">วิดเจ็ต</span>
       <h2>นับได้จากหน้าโฮม ไม่ต้องเปิดแอป</h2>
-      <p>ยืดหดได้ทุกขนาด เนื้อหาจัดตัวเองให้พอดีเสมอ แตะเพิ่ม−ลดได้จากหน้าจอเลย</p>
+      <p>ยืดหดได้ทุกขนาด เนื้อหาจัดตัวเองให้พอดีเสมอ แตะเพิ่ม−ลดได้จากหน้าจอเลย ขอบ เงา และลวดลายเปลี่ยนตามธีมที่เลือก</p>
     </div>
 
     <div class="wsub reveal"><h3>มาตรฐาน · พร้อมใช้ 8 แบบ</h3><p>เลือกสีหลักและโหมดสว่าง/มืดได้</p></div>
@@ -569,7 +607,7 @@ footer a{color:var(--muted)}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           ดาวน์โหลด Puna.apk
         </a>
-        <p class="meta">เวอร์ชัน 1.11.0 · 1.96 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
+        <p class="meta">เวอร์ชัน 1.12.0 · 1.98 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
       </div>
       <ol class="steps s4">
         <li><h3>ดาวน์โหลดไฟล์</h3><p>เปิดหน้านี้บนมือถือ แล้วกดปุ่มด้านบน ถ้ามีคำเตือนว่า “ไฟล์อาจเป็นอันตราย” กด “ดาวน์โหลดต่อ” ได้เลย</p></li>
