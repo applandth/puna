@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ปูนา — แอปสร้างนิสัยดี ฟรี ไม่ต้องสมัคร</title>
-<meta name="description" content="ปูนา แอป Android ช่วยสร้างนิสัยดีและเลิกนิสัยเสีย นับง่ายแค่แตะ แจ้งเตือนตามเวลาที่ตั้ง มีตารางงาน สถิติ วิดเจ็ต และธีมให้ปรับเอง ฟรี ไม่มีโฆษณา ไม่ต้องสมัครสมาชิก">
-<meta name="theme-color" content="#2F7D5B">
+<title>Puna — แอปสร้างนิสัยดี ฟรี ไม่ต้องสมัคร</title>
+<meta name="description" content="Puna แอป Android ช่วยสร้างนิสัยดีและเลิกนิสัยเสีย นับง่ายแค่แตะ แจ้งเตือนตามเวลาที่ตั้ง มีตารางงาน สถิติ วิดเจ็ต และธีมให้ปรับเอง ฟรี ไม่มีโฆษณา ไม่ต้องสมัครสมาชิก">
+<meta name="theme-color" content="#2453D4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ปูนา — แอปสร้างนิสัยดี ฟรี ไม่ต้องสมัคร">
+<meta property="og:title" content="Puna — แอปสร้างนิสัยดี ฟรี ไม่ต้องสมัคร">
 <meta property="og:description" content="นับง่ายแค่แตะ แจ้งเตือนตรงเวลา มีตารางงาน สถิติ วิดเจ็ต และธีมให้ปรับเอง ข้อมูลอยู่ในเครื่องคุณ">
 <meta property="og:url" content="https://applandth.github.io/puna/">
 <meta property="og:image" content="https://applandth.github.io/puna/img/og.png">
@@ -22,14 +22,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F2F5EF; --surface:#FFFFFF; --fg:#1B2A22; --muted:#5E6E64; --line:#DCE3D8;
-  --accent:#2F7D5B; --accent-ink:#FFFFFF; --soft:#DCEDE2; --sun:#E8924A; --shell:#7A3E14;
+  --bg:#F1F4F9; --surface:#FFFFFF; --fg:#0B1428; --muted:#5A6478; --line:#DAE0EA;
+  --accent:#2453D4; --accent-ink:#FFFFFF; --soft:#DEE7FA; --sun:#16B07F; --shell:#1A2C6B;
   --display:"Mitr","IBM Plex Sans Thai",system-ui,sans-serif;
   --body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:22px; --max:1120px;
   color-scheme:light;
 }
-/* light only (user, 2026-11-09): the site always uses the app's light ปูนา theme */
+/* light only (user, 2026-11-09): the site always uses the app's light Puna theme */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -159,6 +159,7 @@ section{padding:88px 0}
 .newbig{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-bottom:18px}
 .newbig h3,.newgrid h3{font-size:1.2rem;margin-bottom:10px}
 .wt{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ic6{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;justify-items:center}.ic6 span{display:block;width:88px;height:88px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(11,20,40,.14)}.ic6 img{width:150%;height:150%;max-width:none;margin:-25%;display:block}
 .wt figure{margin:0;text-align:center}.wt img{width:100%;height:auto}.wt figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}
 .newgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .newgrid article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:18px}
@@ -246,7 +247,7 @@ footer a{color:var(--muted)}
 
 <nav class="nav" id="nav" aria-label="เมนูหลัก">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34">ปูนา</a>
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34">Puna</a>
     <ul>
       <li><a href="#new">มีอะไรใหม่</a></li>
       <li><a href="#features">ฟีเจอร์</a></li>
@@ -265,7 +266,7 @@ footer a{color:var(--muted)}
     <div>
       <span class="eyebrow">แอป Android · ฟรี</span>
       <h1>สร้างนิสัยดี<br><em>ทีละวัน</em> ง่ายแค่แตะ</h1>
-      <p class="lede">ปูนาช่วยให้คุณทำสิ่งดี ๆ ได้ต่อเนื่อง ทั้งดื่มน้ำ ออกกำลังกาย อ่านหนังสือ สวดมนต์ ไปจนถึงเลิกนิสัยที่อยากเลิก มีแจ้งเตือนตรงเวลา ตารางงาน สถิติ และวิดเจ็ตบนหน้าจอ</p>
+      <p class="lede">Puna ช่วยให้คุณทำสิ่งดี ๆ ได้ต่อเนื่อง ทั้งดื่มน้ำ ออกกำลังกาย อ่านหนังสือ สวดมนต์ ไปจนถึงเลิกนิสัยที่อยากเลิก มีแจ้งเตือนตรงเวลา ตารางงาน สถิติ และวิดเจ็ตบนหน้าจอ</p>
       <div class="cta">
         <a class="btn btn-main" href="download/Puna.apk" download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -273,10 +274,10 @@ footer a{color:var(--muted)}
         </a>
         <a class="btn btn-ghost" href="#download" data-ios>🍎 iPhone เร็ว ๆ นี้</a>
       </div>
-      <p class="meta">เวอร์ชัน 1.12.0 · ขนาด 1.98 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
+      <p class="meta">เวอร์ชัน 1.13.0 · ขนาด 2.0 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
     </div>
     <div class="hero-art">
-      <div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้ของแอปปูนา แสดงนิสัยที่ต้องทำ ตารางงาน และความคืบหน้าวันนี้" width="390" height="844" fetchpriority="high"></div>
+      <div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้ของแอป Puna แสดงนิสัยที่ต้องทำ ตารางงาน และความคืบหน้าวันนี้" width="390" height="844" fetchpriority="high"></div>
       <img class="float w1" src="img/w-HabitWidget.webp" alt="" width="608" height="544">
       <img class="float w2" src="img/w-SingleHabitWidget.webp" alt="" width="288" height="352">
     </div>
@@ -297,9 +298,16 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">🆕 มีอะไรใหม่</span>
-      <h2>ของใหม่ในปูนา</h2>
-      <p>เพิ่มเข้ามาในเวอร์ชัน 1.5–1.12 (ธันวาคม 2569)</p>
+      <h2>ของใหม่ใน Puna</h2>
+      <p>เพิ่มเข้ามาในเวอร์ชัน 1.5–1.13 (ธันวาคม 2569)</p>
     </div>
+    <article class="newbig reveal">
+      <div>
+        <h3>✨ ชื่อใหม่ Puna · ไอคอนใหม่ เลือกได้ 6 แบบ</h3>
+        <ul class="ticks"><li>ชื่อแอปเป็น Puna ทุกภาษา</li><li>สีใหม่ทั้งแอป: น้ำเงินโคบอลต์กับเขียวมรกต ทั้งโหมดสว่างและมืด</li><li>เลือกไอคอนบนหน้าจอเองได้ที่ ฉัน › ตั้งค่า › หน้าตา › ไอคอนแอป</li></ul>
+      </div>
+      <div class="ic6"><span><img src="img/icon/i4.svg" alt="ไอคอนแบบที่ 4" width="88" height="88" loading="lazy"></span><span><img src="img/icon/i1.svg" alt="ไอคอนแบบที่ 1" width="88" height="88" loading="lazy"></span><span><img src="img/icon/i2.svg" alt="ไอคอนแบบที่ 2" width="88" height="88" loading="lazy"></span><span><img src="img/icon/i5.svg" alt="ไอคอนแบบที่ 5" width="88" height="88" loading="lazy"></span><span><img src="img/icon/i3.svg" alt="ไอคอนแบบที่ 3" width="88" height="88" loading="lazy"></span><span><img src="img/icon/i6.svg" alt="ไอคอนแบบที่ 6" width="88" height="88" loading="lazy"></span></div>
+    </article>
     <article class="newbig reveal">
       <div>
         <h3>🖼️ วิดเจ็ตใช้หน้าตาเดียวกับธีม</h3>
@@ -423,7 +431,7 @@ footer a{color:var(--muted)}
         <h3>มีตาราง มีท่า มีคนพาเล่น</h3>
         <p>จัดตารางออกกำลังกายว่าวันไหนเล่นท่าอะไร กี่เซต กี่ครั้ง แล้วกด ▶ เริ่ม แอปพาเล่นทีละท่า</p>
         <ul class="ticks">
-          <li>หุ่น 3 มิติเล่นท่าให้ดู ลากหมุนดูได้รอบตัว สีแดงคือกล้ามเนื้อที่ทำงาน สีฟ้าคือส่วนที่ยืด ทำโดยปูนาแล้วเกือบ 200 ท่า</li>
+          <li>หุ่น 3 มิติเล่นท่าให้ดู ลากหมุนดูได้รอบตัว สีแดงคือกล้ามเนื้อที่ทำงาน สีฟ้าคือส่วนที่ยืด ทำโดย Puna แล้วเกือบ 200 ท่า</li>
           <li>จับเวลาท่าและเวลาพักให้ มีเสียงนับถอยหลัง ทำครบเซตก็กดไปต่อ</li>
           <li>คลังท่ากว่า 900 ท่า ทั้งบอดี้เวท ดัมเบล เครื่องในยิม ยืดเส้น และโยคะ มีท่าใหม่เพิ่มเรื่อย ๆ</li>
           <li>ท่าไหนยังไม่มีภาพ กด ? เปิดหาวิธีทำใน YouTube ได้ทันที</li>
@@ -593,7 +601,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">ดาวน์โหลด</span>
-      <h2>ติดตั้งปูนา</h2>
+      <h2>ติดตั้ง Puna</h2>
       <p>ไม่ต้องสมัคร ตอนนี้แอปยังไม่อยู่บน Play Store ติดตั้งจากไฟล์ APK ได้เลย ใช้เวลาไม่ถึงนาที</p>
     </div>
     <div class="ptabs reveal" role="tablist" aria-label="เลือกมือถือ">
@@ -607,13 +615,13 @@ footer a{color:var(--muted)}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           ดาวน์โหลด Puna.apk
         </a>
-        <p class="meta">เวอร์ชัน 1.12.0 · 1.98 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
+        <p class="meta">เวอร์ชัน 1.13.0 · 2.0 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
       </div>
       <ol class="steps s4">
         <li><h3>ดาวน์โหลดไฟล์</h3><p>เปิดหน้านี้บนมือถือ แล้วกดปุ่มด้านบน ถ้ามีคำเตือนว่า “ไฟล์อาจเป็นอันตราย” กด “ดาวน์โหลดต่อ” ได้เลย</p></li>
         <li><h3>อนุญาตการติดตั้ง</h3><p>แตะไฟล์ที่โหลดเสร็จ ถ้ามือถือถาม ให้กด “การตั้งค่า” แล้วเปิด “อนุญาตจากแหล่งนี้” ให้เบราว์เซอร์ที่ใช้ (Chrome, Samsung Internet ฯลฯ) แล้วกดย้อนกลับ</p></li>
         <li><h3>กดติดตั้ง</h3><p>กด “ติดตั้ง” ถ้า Play Protect เตือนว่าไม่รู้จักแอปนี้ ให้กด “รายละเอียดเพิ่มเติม” › “ติดตั้งต่อไป” เพราะแอปไม่ได้มาจาก Play Store</p></li>
-        <li><h3>เปิดแอปแล้วอนุญาตแจ้งเตือน</h3><p>เปิดปูนา กด “อนุญาต” การแจ้งเตือน แล้วเริ่มเพิ่มนิสัยแรก ใส่วิดเจ็ตได้ที่ ฉัน › ตั้งค่า › 🧩 วิดเจ็ตหน้าโฮม</p></li>
+        <li><h3>เปิดแอปแล้วอนุญาตแจ้งเตือน</h3><p>เปิด Puna กด “อนุญาต” การแจ้งเตือน แล้วเริ่มเพิ่มนิสัยแรก ใส่วิดเจ็ตได้ที่ ฉัน › ตั้งค่า › 🧩 วิดเจ็ตหน้าโฮม</p></li>
       </ol>
       <div class="brands">
         <details><summary>ติดตั้งไม่ได้ หรือกดติดตั้งแล้วไม่มีอะไรเกิดขึ้น (แยกตามยี่ห้อ)</summary>
@@ -630,11 +638,11 @@ footer a{color:var(--muted)}
           <p>หลายยี่ห้อปิดแอปที่ทำงานเบื้องหลังเพื่อประหยัดแบต ทำให้แจ้งเตือนช้าหรือไม่ดัง ตั้งค่าครั้งเดียวพอ:</p>
           <ul>
             <li><b>ทุกยี่ห้อ:</b> ในแอปไปที่ ฉัน › ตั้งค่า › 🔔 การแจ้งเตือน แล้วกด “ทดสอบการแจ้งเตือน” ถ้าแอปบอกให้เปิด “การปลุกและการเตือน” ให้เปิดตามที่บอก</li>
-            <li><b>Samsung:</b> การตั้งค่า › แอป › ปูนา › แบตเตอรี่ › เลือก “ไม่จำกัด”</li>
+            <li><b>Samsung:</b> การตั้งค่า › แอป › Puna › แบตเตอรี่ › เลือก “ไม่จำกัด”</li>
             <li><b>Xiaomi · Redmi · POCO:</b> กดค้างที่ไอคอนแอป › ข้อมูลแอป › ประหยัดแบตเตอรี่ › “ไม่มีข้อจำกัด” และเปิด “เริ่มอัตโนมัติ”</li>
             <li><b>OPPO · realme · OnePlus:</b> ข้อมูลแอป › การใช้แบตเตอรี่ › เปิด “อนุญาตกิจกรรมเบื้องหลัง” และ “เริ่มอัตโนมัติ”</li>
-            <li><b>vivo:</b> การตั้งค่า › แบตเตอรี่ › การใช้พลังงานเบื้องหลังสูง › เปิดให้ปูนา</li>
-            <li><b>Huawei · HONOR:</b> การตั้งค่า › แบตเตอรี่ › เปิดแอป › ปูนา › ปิด “จัดการอัตโนมัติ” แล้วเปิดทั้ง 3 ข้อ</li>
+            <li><b>vivo:</b> การตั้งค่า › แบตเตอรี่ › การใช้พลังงานเบื้องหลังสูง › เปิดให้ Puna</li>
+            <li><b>Huawei · HONOR:</b> การตั้งค่า › แบตเตอรี่ › เปิดแอป › Puna › ปิด “จัดการอัตโนมัติ” แล้วเปิดทั้ง 3 ข้อ</li>
           </ul>
         </details>
         <details><summary>อัปเดตเป็นเวอร์ชันใหม่ยังไง ข้อมูลจะหายไหม</summary>
@@ -646,7 +654,7 @@ footer a{color:var(--muted)}
     <div class="ppanel" id="p-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
       <div class="soon">
         <span class="soonic" aria-hidden="true">🍎</span>
-        <h3>ปูนาสำหรับ iPhone · เร็ว ๆ นี้</h3>
+        <h3>Puna สำหรับ iPhone · เร็ว ๆ นี้</h3>
         <p>ตอนนี้กำลังทำเวอร์ชัน iPhone อยู่ ระหว่างนี้ใช้ได้บนมือถือ Android ทุกยี่ห้อ</p>
       </div>
     </div>
@@ -662,15 +670,14 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">คำถามที่พบบ่อย</span><h2>สงสัยอะไร ดูตรงนี้</h2></div>
     <div class="faq reveal">
-      <details><summary>ทำไมชื่อ “ปูนา”</summary><p>Puna ในภาษาฮาวายแปลว่า “ตาน้ำ” ต้นทางของแม่น้ำทุกสาย นิสัยดีก็เริ่มจากหยดเล็ก ๆ ทุกวันแบบนั้น ส่วนปูนามีหลายขา เหมือนคนที่มีตารางดี ๆ ก็จัดการได้หลายอย่างพร้อมกัน ปูจึงเป็นโลโก้ของเรา</p></details>
       <details><summary>ใช้ฟรีจริงไหม มีโฆษณาหรือเปล่า</summary><p>ฟรีทุกฟีเจอร์ รวมถึงวิดเจ็ตแต่งเอง ไม่มีโฆษณา ไม่มีอะไรต้องจ่าย ของในร้านภารกิจก็แลกด้วย 💪 ที่ได้จากการทำภารกิจเท่านั้น ถ้าชอบแอปและอยากช่วยกัน สนับสนุนได้ตามสะดวกที่ด้านล่าง</p></details>
       <details><summary>ติดตั้งจาก APK ปลอดภัยไหม ทำไมมือถือเตือน</summary><p>Android จะเตือนทุกครั้งที่ติดตั้งแอปจากนอก Play Store ซึ่งเป็นเรื่องปกติ ขอให้ดาวน์โหลดจากเว็บนี้เท่านั้น แอปไม่ขอสิทธิ์เข้าถึงรายชื่อ รูปภาพ หรือตำแหน่งของคุณ</p></details>
       <details><summary>เปลี่ยนภาษาได้ไหม</summary><p>ได้ มี 10 ภาษา เปลี่ยนที่ ฉัน › ตั้งค่า › ภาษา · Language ด้านบนสุด แอปจะเปิดใหม่เป็นภาษานั้นทันที วิดเจ็ตและการแจ้งเตือนก็เปลี่ยนตาม ชื่อนิสัยและตารางที่พิมพ์เองจะคงไว้ตามที่พิมพ์</p></details>
       <details><summary>ข้อมูลของฉันถูกเก็บไว้ที่ไหน</summary><p>นิสัย ตาราง และข้อมูลสุขภาพทั้งหมดเก็บอยู่ในมือถือของคุณเท่านั้น ไม่มีบัญชี ไม่มีเซิร์ฟเวอร์ และไม่มีการส่งข้อมูลเหล่านี้ไปที่ไหน แอปใช้อินเทอร์เน็ตแค่โหลดฟอนต์ตัวอักษรจาก Google Fonts, เช็คว่ามีเวอร์ชันใหม่วันละครั้ง และเปิดฟอร์มเมื่อคุณกดแจ้งปัญหาเอง ถ้าจะเปลี่ยนเครื่อง ไปที่ ฉัน › ตั้งค่า › 💾 สำรองข้อมูล › “ส่งออกไฟล์” แล้วในเครื่องใหม่กด “นำเข้าไฟล์”</p></details>
       <details><summary>ถ้าลบแอป ข้อมูลจะหายไหม</summary><p>หาย เพราะข้อมูลอยู่ในแอป แนะนำให้ส่งออกข้อมูลเก็บไว้เป็นระยะ ส่วนการอัปเดตเป็นเวอร์ชันใหม่ไม่ทำให้ข้อมูลหาย</p></details>
-      <details><summary>แจ้งเตือนไม่ดัง ทำอย่างไร</summary><p>ตรวจว่าอนุญาตการแจ้งเตือนให้แอปแล้ว และบางยี่ห้อ เช่น Xiaomi, OPPO, vivo, Samsung อาจต้องปิด “ประหยัดแบตเตอรี่” ให้แอปปูนา เพื่อให้เตือนได้ตรงเวลา</p></details>
-      <details><summary>ใส่วิดเจ็ตยังไง</summary><p>ง่ายสุด: ในแอปไปที่ ฉัน › ตั้งค่า › 🧩 วิดเจ็ตหน้าโฮม แล้วกด “➕ เพิ่มลงหน้าโฮม” หรือกดค้างที่ว่างบนหน้าโฮม เลือก “วิดเจ็ต” หา “ปูนา” แล้วลากแบบที่ชอบมาวาง วิดเจ็ต “✨ แต่งเอง” จะเปิดหน้าปรับแต่งให้ทันทีที่วาง มีแบบสำเร็จรูปให้เริ่ม 6 แบบ ภายหลังกดค้างที่วิดเจ็ต › ตั้งค่า เพื่อแก้ได้ทุกเมื่อ</p></details>
-      <details><summary>แชร์แบบวิดเจ็ตให้เพื่อนยังไง</summary><p>เปิดหน้าปรับแต่งของวิดเจ็ต “✨ แต่งเอง” แล้วกด “📤 แชร์” (หรือปุ่ม 📤 ข้างวิดเจ็ตใน ฉัน › ตั้งค่า › วิดเจ็ตหน้าโฮม) ส่งทางแชตได้เลย ฝั่งเพื่อนกดแชร์ข้อความนั้นเข้าแอปปูนา (หรือคัดลอกแล้วไปที่ ฉัน › ตั้งค่า › วิดเจ็ตหน้าโฮม › 📥 ใส่โค้ดจากเพื่อน) แอปจะโชว์หน้าตาวิดเจ็ตพร้อมปุ่ม “เพิ่มลงหน้าโฮม” วางแล้วแบบจากเพื่อนขึ้นทันที นิสัยที่เลือกไว้จะจับคู่จากชื่อนิสัยในเครื่องเพื่อน</p></details>
+      <details><summary>แจ้งเตือนไม่ดัง ทำอย่างไร</summary><p>ตรวจว่าอนุญาตการแจ้งเตือนให้แอปแล้ว และบางยี่ห้อ เช่น Xiaomi, OPPO, vivo, Samsung อาจต้องปิด “ประหยัดแบตเตอรี่” ให้แอป Puna เพื่อให้เตือนได้ตรงเวลา</p></details>
+      <details><summary>ใส่วิดเจ็ตยังไง</summary><p>ง่ายสุด: ในแอปไปที่ ฉัน › ตั้งค่า › 🧩 วิดเจ็ตหน้าโฮม แล้วกด “➕ เพิ่มลงหน้าโฮม” หรือกดค้างที่ว่างบนหน้าโฮม เลือก “วิดเจ็ต” หา “Puna” แล้วลากแบบที่ชอบมาวาง วิดเจ็ต “✨ แต่งเอง” จะเปิดหน้าปรับแต่งให้ทันทีที่วาง มีแบบสำเร็จรูปให้เริ่ม 6 แบบ ภายหลังกดค้างที่วิดเจ็ต › ตั้งค่า เพื่อแก้ได้ทุกเมื่อ</p></details>
+      <details><summary>แชร์แบบวิดเจ็ตให้เพื่อนยังไง</summary><p>เปิดหน้าปรับแต่งของวิดเจ็ต “✨ แต่งเอง” แล้วกด “📤 แชร์” (หรือปุ่ม 📤 ข้างวิดเจ็ตใน ฉัน › ตั้งค่า › วิดเจ็ตหน้าโฮม) ส่งทางแชตได้เลย ฝั่งเพื่อนกดแชร์ข้อความนั้นเข้าแอป Puna (หรือคัดลอกแล้วไปที่ ฉัน › ตั้งค่า › วิดเจ็ตหน้าโฮม › 📥 ใส่โค้ดจากเพื่อน) แอปจะโชว์หน้าตาวิดเจ็ตพร้อมปุ่ม “เพิ่มลงหน้าโฮม” วางแล้วแบบจากเพื่อนขึ้นทันที นิสัยที่เลือกไว้จะจับคู่จากชื่อนิสัยในเครื่องเพื่อน</p></details>
       <details><summary>มีเวอร์ชัน iPhone ไหม</summary><p>กำลังทำอยู่ เร็ว ๆ นี้ ตอนนี้ใช้ได้บนมือถือ Android ทุกยี่ห้อ</p></details>
       <details><summary>อัปเดตแอปยังไง</summary><p>เปิดแอปแล้วแอปจะถามเองเมื่อมีเวอร์ชันใหม่ กด “⬇️ อัปเดตเลย” แอปจะโหลดและติดตั้งให้ในแอป (ตั้งแต่ 1.9.0) ข้อมูลอยู่ครบ</p></details>
     </div>
@@ -679,7 +686,7 @@ footer a{color:var(--muted)}
 
 <section id="support" style="padding-top:0">
   <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">สนับสนุน</span><h2>ช่วยให้ปูนาดีขึ้น</h2></div>
+    <div class="head reveal"><span class="eyebrow">สนับสนุน</span><h2>ช่วยให้ Puna ดีขึ้น</h2></div>
     <div class="support reveal">
       <div class="card">
         <div class="ic" aria-hidden="true">💬</div>
@@ -702,14 +709,14 @@ footer a{color:var(--muted)}
 <div class="final reveal">
   <h2>เริ่มนิสัยแรกของคุณวันนี้</h2>
   <p>ฟรี ไม่ต้องสมัคร ติดตั้งเสร็จใช้ได้ทันที</p>
-  <a class="btn btn-main" href="#download">ติดตั้งปูนา</a>
+  <a class="btn btn-main" href="#download">ติดตั้ง Puna</a>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28">ปูนา</a>
-    <span>© <span id="yr">2026</span> ปูนา · <a href="#faq">คำถามที่พบบ่อย</a> · <a href="widgets/index.html">ลองวิดเจ็ต</a> · <a href="privacy.html">ความเป็นส่วนตัว</a></span>
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28">Puna</a>
+    <span>© <span id="yr">2026</span> Puna · <a href="#faq">คำถามที่พบบ่อย</a> · <a href="widgets/index.html">ลองวิดเจ็ต</a> · <a href="privacy.html">ความเป็นส่วนตัว</a></span>
   </div>
 </footer>
 

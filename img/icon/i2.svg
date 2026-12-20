@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Puna icon i2: 2 · ส้มคอรัล บนถ่าน (stream "P": Puna = headwater). Source: tools/logo/v3/gen4.mjs -->
+  <defs><linearGradient id="i2l" x1="0" y1="0" x2="0" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C2410C"/><stop offset="1" stop-color="#EE6A4C"/></linearGradient>
+  <linearGradient id="i2r" x1="0" y1="0" x2="0" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2683E"/><stop offset="1" stop-color="#FF9B3D"/></linearGradient></defs>
+  <rect width="108" height="108" rx="24" fill="#15171C"/>
+  <g transform="translate(54 54) scale(.84) translate(-56 -50)">
+    <path d="M30.9 -40 V16 A21.1 21.1 0 0 0 52 37.1 H60 A12.9 12.9 0 0 1 60 62.9 H52 A21.1 21.1 0 0 0 30.9 84 V150" stroke="url(#i2l)" stroke-width="8.4" fill="none"/>
+    <path d="M39.1 -40 V16 A12.9 12.9 0 0 0 52 28.9 H60 A21.1 21.1 0 0 1 60 71.1 H52 A12.9 12.9 0 0 0 39.1 84 V150" stroke="url(#i2r)" stroke-width="8.4" fill="none"/>
+  </g>
+</svg>

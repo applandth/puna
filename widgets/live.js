@@ -109,8 +109,8 @@ const LIVE = (() => {
 
   // ---------- palette (Pal.of) ----------
   const BASE = {
-    light: { bg: '#F2F5EF', surface: '#FFFFFF', fg: '#1B2A22', muted: '#5E6E64', line: '#DCE3D8', accent: '#2F7D5B', soft: '#DCEDE2', sun: '#E8924A', danger: '#B4412F' },
-    dark: { bg: '#111814', surface: '#1A231E', fg: '#E3ECE6', muted: '#93A39A', line: '#2A362F', accent: '#5EC596', soft: '#1F3A2D', sun: '#E8924A', danger: '#EE7B66' },
+    light: { bg: '#F1F4F9', surface: '#FFFFFF', fg: '#0B1428', muted: '#5A6478', line: '#DAE0EA', accent: '#2453D4', soft: '#DEE7FA', sun: '#16B07F', danger: '#B4412F' },
+    dark: { bg: '#0B1428', surface: '#131E36', fg: '#E4EAF5', muted: '#93A0B8', line: '#24304A', accent: '#6E95F2', soft: '#1A2A4D', sun: '#16B07F', danger: '#EE7B66' },
   };
   const C = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16), 255];
   const mix = (a, b, t) => [0, 1, 2].map(i => Math.round(a[i] * t + b[i] * (1 - t))).concat(255);

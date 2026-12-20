@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>วิดเจ็ตปูนา</title>
+<title>วิดเจ็ต Puna</title>
 <style>
 /* Home-screen simulator for the Puna widgets. Standard widgets are real renders from the Android code;
    "แต่งเอง" is drawn live by live.js (a port of the same Android layout rules) so it can be tapped and customised. */
 :root{
-  --bg:#F2F5EF; --panel:#FFFFFF; --fg:#1B2A22; --muted:#5E6E64; --line:#DCE3D8; --accent:#2F7D5B; --soft:#DCEDE2; --gold:#7A3E14; --goldsoft:color-mix(in srgb,#E8924A 24%,#fff); color-scheme:light;
+  --bg:#F1F4F9; --panel:#FFFFFF; --fg:#0B1428; --muted:#5A6478; --line:#DAE0EA; --accent:#2453D4; --soft:#DEE7FA; --gold:#1A2C6B; --goldsoft:color-mix(in srgb,#16B07F 24%,#fff); color-scheme:light;
   --cellW:80px; --cellH:96px;
   font-family:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-/* light only, the app's ปูนา theme (brand colours: tools/brand/brand.json); the ☀️/🌙 buttons switch the widgets, not the page */
+/* light only, the app's Puna theme (brand colours: tools/brand/brand.json); the ☀️/🌙 buttons switch the widgets, not the page */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--fg)}
@@ -66,13 +66,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nudge button:disabled{opacity:.4;cursor:default}
 
 /* launcher long-press menu and the ＋ chooser, drawn over the home screen like Android does */
-.menu{position:absolute;z-index:6;background:#fff;color:#1B2A22;border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0 / .35);padding:6px;display:grid;min-width:170px}
+.menu{position:absolute;z-index:6;background:#fff;color:#0B1428;border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0 / .35);padding:6px;display:grid;min-width:170px}
 .menu button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-weight:600}
 .menu button:hover{background:#EEF1EC}
 .scrim{position:absolute;inset:0;z-index:5;border-radius:36px;background:rgb(0 0 0 / .45);display:flex;align-items:center;justify-content:center;padding:24px}
-.sheet{background:#FAFBF8;color:#1B2A22;border-radius:24px;padding:18px 8px 10px;width:100%;max-width:340px;max-height:100%;overflow:auto;box-shadow:0 20px 50px rgb(0 0 0 / .4)}
-.phone[data-mode="dark"] .sheet{background:#232B26;color:#E3ECE6}
-.phone[data-mode="dark"] .menu{background:#232B26;color:#E3ECE6}.phone[data-mode="dark"] .menu button:hover{background:#2E3832}
+.sheet{background:#FAFBF8;color:#0B1428;border-radius:24px;padding:18px 8px 10px;width:100%;max-width:340px;max-height:100%;overflow:auto;box-shadow:0 20px 50px rgb(0 0 0 / .4)}
+.phone[data-mode="dark"] .sheet{background:#232B26;color:#E4EAF5}
+.phone[data-mode="dark"] .menu{background:#232B26;color:#E4EAF5}.phone[data-mode="dark"] .menu button:hover{background:#2E3832}
 .sheet h3{margin:0 16px 10px;font-size:1.05rem}
 .sheet button{display:block;width:100%;border:0;background:none;text-align:left;padding:12px 16px;border-radius:12px;font-size:.98rem}
 .sheet button:hover{background:rgb(127 127 127 / .14)}
@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .code{font-family:ui-monospace,Consolas,monospace;font-size:.74rem;word-break:break-all;background:var(--bg);border-radius:10px;padding:8px 10px;color:var(--fg);min-height:3em}
 .paste{display:flex;gap:6px}.paste input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;font-size:.85rem}
 .hint{font-size:.8rem;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1B2A22;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:20;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0B1428;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:20;max-width:90vw;text-align:center}
 
 /* every size at once */
 .all{display:none;width:100%;max-width:1100px}
@@ -121,7 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.78rem}
 
 /* the live widget itself: sizes are Android dp (1px = 1dp before the cell scale) */
-.lw{position:relative;overflow:hidden;border-radius:20px;font-family:"Noto Sans Thai","Sarabun",Roboto,system-ui,sans-serif;line-height:1.25;color:#1B2A22}
+.lw{position:relative;overflow:hidden;border-radius:20px;font-family:"Noto Sans Thai","Sarabun",Roboto,system-ui,sans-serif;line-height:1.25;color:#0B1428}
 .lw *{box-sizing:border-box}
 .lw-slots{position:absolute;inset:4px;display:flex;flex-direction:column}
 .lw-line2{display:flex;flex:none}
@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<h1>ตัวอย่างวิดเจ็ต · ปูนา</h1>
+<h1>ตัวอย่างวิดเจ็ต · Puna</h1>
 <p class="lede">ลากจุดมุมขวาล่างเพื่อยืด/หด วิดเจ็ตจะดีดเข้าช่องของหน้าโฮม · แบบ “แต่งเอง” ลองแตะ นับ เพิ่ม และปรับแต่งได้จริง</p>
 
 <div class="controls">
@@ -250,7 +250,7 @@ const KINDS=[
     desc:'พื้นหลังโปร่งใส ตัวอักษรขาว ลอยบนวอลเปเปอร์ ปิดกล่อง ＋ ไว้ ส่วนที่มีจึงขยายเต็ม'},
 ];
 const GROUP_NOTE={std:'พร้อมใช้ เปลี่ยนสีหลักและโหมดสว่าง/มืดได้',custom:'จัดวางเองทั้งหมด ลองแตะ นับ และปรับแต่งได้เลย'};
-const ACCENTS=['#2F7D5B','#1F6FB2','#0E8A8A','#6A4FC2','#C2416B','#E0457B','#C8591E','#E8924A','#222222'];
+const ACCENTS=['#2453D4','#1F6FB2','#0E8A8A','#6A4FC2','#C2416B','#E0457B','#C8591E','#16B07F','#222222'];
 const SLOT_NAMES={habit:'💧 นิสัยเดียว (แตะเพิ่ม/ลด)',streak:'🔥 สถิติต่อเนื่องของนิสัย',habits:'📋 รายการนิสัยวันนี้',ring:'⭕ วงความคืบหน้า',cheer:'💬 ข้อความให้กำลังใจ',heat:'🟩 ตารางความถี่',plan:'🗓️ ตาราง งาน/นัดหมาย',period:'🩸 ประจำเดือน',cal:'📅 ปฏิทิน'};
 const MAX=[5,6], CW=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cellW')), CH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cellH'));
 const $=id=>document.getElementById(id);
@@ -353,7 +353,7 @@ function renderSide(){
     ${+c.bg<100?`<span class="lab">สีตัวอักษร</span>${chips('ink',[['auto','ตามธีม'],['light','ขาว'],['dark','ดำ']],c.ink)}`:''}
     <span class="lab">ขนาดตัวอักษร</span>${chips('text',[['s','เล็ก'],['m','กลาง'],['l','ใหญ่']],c.text)}
     <label class="tog" for="optHead">หัวข้อของแต่ละส่วน<input type="checkbox" id="optHead" data-check="header" ${c.header!==false?'checked':''}></label></div>
-  <div class="card"><h2>แชร์แบบวิดเจ็ตนี้</h2><p>โค้ดนี้ใช้ได้จริงในแอป: คัดลอกแล้วเปิดแอปปูนา › ตั้งค่า › วิดเจ็ตหน้าโฮม › 📥 ใส่โค้ดจากเพื่อน ดูหน้าตาก่อนแล้วกดเพิ่มลงหน้าโฮม</p>
+  <div class="card"><h2>แชร์แบบวิดเจ็ตนี้</h2><p>โค้ดนี้ใช้ได้จริงในแอป: คัดลอกแล้วเปิดแอป Puna › ตั้งค่า › วิดเจ็ตหน้าโฮม › 📥 ใส่โค้ดจากเพื่อน ดูหน้าตาก่อนแล้วกดเพิ่มลงหน้าโฮม</p>
     <div class="code" id="code">${esc(code)}</div>
     <button type="button" class="btn main" data-copy>📋 คัดลอกโค้ด</button>
     <div class="paste"><input id="pasteIn" placeholder="วางโค้ด HL1-… ที่นี่" autocomplete="off"><button type="button" class="btn" data-paste>ใช้</button></div></div>
