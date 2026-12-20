@@ -160,7 +160,9 @@ section{padding:88px 0}
 .newbig h3,.newgrid h3{font-size:1.2rem;margin-bottom:10px}
 .wt{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ic6{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;justify-items:center}.ic6 span{display:block;width:88px;height:88px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(11,20,40,.14)}.ic6 img{width:150%;height:150%;max-width:none;margin:-25%;display:block}
-.wt figure{margin:0;text-align:center}.wt img{width:100%;height:auto}.wt figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}
+.wt figure{margin:0;text-align:center}.wt img{width:100%;height:auto}.wt.w4{align-items:end}.wt.w4 img{width:auto;max-width:100%;height:auto;max-height:190px;margin:0 auto}
+@media (max-width:560px){.wt.w4 img{max-height:120px}}
+.wt figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}
 .newgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .newgrid article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:18px}
 .newgrid .phone{width:min(210px,100%);margin:0 auto;border-radius:30px;padding:6px;box-shadow:0 8px 22px rgb(0 0 0 / .18)}.newgrid .phone img{border-radius:24px}.newgrid .phone::after{display:none}
@@ -240,6 +242,24 @@ footer a{color:var(--muted)}
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+/* ── icon look (owner 2026-12-20): the main icon's cobalt→emerald stream on navy, carried into the page.
+   Text on buttons stays plain cobalt (white on emerald is hard to read); the gradient goes on big headings, glows and the stream line. */
+:root{--ink:#0B1428;--grad:linear-gradient(135deg,#2453D4,#16B07F);--grad-text:linear-gradient(100deg,#2453D4 20%,#0E9A78)}
+.hero h1 em{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative}
+.hero .stream{position:absolute;right:max(16px,calc(50% - 640px));top:-10%;height:120%;width:auto;opacity:.2;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero-art::before{background:radial-gradient(closest-side at 40% 40%,color-mix(in srgb,#2453D4 26%,transparent),transparent),radial-gradient(closest-side at 65% 70%,color-mix(in srgb,#16B07F 22%,transparent),transparent)}
+.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-right:8px;vertical-align:1px}
+.final{position:relative;overflow:hidden;background:var(--ink)}
+.final::before,.final::after{content:"";position:absolute;top:-35%;height:170%;width:20%;background:url("img/stream.svg") center/contain no-repeat;opacity:.5;pointer-events:none}
+.final::before{right:2%}.final::after{left:2%;transform:scaleX(-1);opacity:.25}
+.final>*{position:relative}
+.final h2{background:linear-gradient(100deg,#fff 30%,#8FE3C4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.final .btn-main{background:var(--grad);color:#fff}
+.final .btn-main{background:#2453D4;box-shadow:0 8px 28px color-mix(in srgb,#16B07F 45%,transparent)}
+@media (max-width:860px){.hero .stream{display:none}.final::after{display:none}.final::before{right:-24%;width:45%;opacity:.35}}
 </style>
 </head>
 <body>
@@ -262,6 +282,7 @@ footer a{color:var(--muted)}
 
 <main id="top">
 <header class="hero">
+  <img class="stream" src="img/stream.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <div>
       <span class="eyebrow">แอป Android · ฟรี</span>
@@ -274,7 +295,7 @@ footer a{color:var(--muted)}
         </a>
         <a class="btn btn-ghost" href="#download" data-ios>🍎 iPhone เร็ว ๆ นี้</a>
       </div>
-      <p class="meta">เวอร์ชัน 1.13.0 · ขนาด 2.0 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
+      <p class="meta">เวอร์ชัน 1.14.0 · ขนาด 2.2 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
     </div>
     <div class="hero-art">
       <div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้ของแอป Puna แสดงนิสัยที่ต้องทำ ตารางงาน และความคืบหน้าวันนี้" width="390" height="844" fetchpriority="high"></div>
@@ -299,8 +320,15 @@ footer a{color:var(--muted)}
     <div class="head reveal">
       <span class="eyebrow">🆕 มีอะไรใหม่</span>
       <h2>ของใหม่ใน Puna</h2>
-      <p>เพิ่มเข้ามาในเวอร์ชัน 1.5–1.13 (ธันวาคม 2569)</p>
+      <p>เพิ่มเข้ามาในเวอร์ชัน 1.5–1.14 (ธันวาคม 2569)</p>
     </div>
+    <article class="newbig reveal">
+      <div>
+        <h3>🧩 วิดเจ็ตใหม่ 4 แบบ (1.14)</h3>
+        <ul class="ticks"><li>⏱️ จับเวลาโฟกัส: กด ▶ เริ่ม ได้จากหน้าโฮม เห็นเวลาที่เหลือ</li><li>⚖️ น้ำหนัก + 😴 การนอน: น้ำหนักล่าสุด BMI นอนเมื่อคืน และค่าเฉลี่ย 7 วัน</li><li>😊 อารมณ์: แตะหน้ายิ้มเพื่อบันทึกวันนี้ เห็นย้อนหลัง 7 วัน</li><li>🎯 ภารกิจ: ภารกิจที่รับไว้ ความคืบหน้า และแต้ม 💪</li><li>ภารกิจใหม่สำหรับ 🐾 สัตว์เลี้ยง (วัคซีน ให้ยา) และ 🩸 ประจำเดือน ขึ้นเฉพาะตอนถึงกำหนด</li></ul>
+      </div>
+      <div class="wt w4"><figure><img src="img/w-FocusWidget.webp" alt="วิดเจ็ตจับเวลาโฟกัส มีปุ่มเริ่ม 25 นาที" width="288" height="352" loading="lazy"><figcaption>⏱️ โฟกัส</figcaption></figure><figure><img src="img/w-MoodWidget.webp" alt="วิดเจ็ตอารมณ์ หน้ายิ้ม 5 แบบ" width="448" height="352" loading="lazy"><figcaption>😊 อารมณ์</figcaption></figure><figure><img src="img/w-BodyWidget.webp" alt="วิดเจ็ตน้ำหนักและการนอน" width="448" height="352" loading="lazy"><figcaption>⚖️ น้ำหนัก + 😴 การนอน</figcaption></figure><figure><img src="img/w-QuestWidget.webp" alt="วิดเจ็ตภารกิจวันนี้ พร้อมแต้ม" width="608" height="352" loading="lazy"><figcaption>🎯 ภารกิจ</figcaption></figure></div>
+    </article>
     <article class="newbig reveal">
       <div>
         <h3>✨ ชื่อใหม่ Puna · ไอคอนใหม่ เลือกได้ 6 แบบ</h3>
@@ -311,7 +339,7 @@ footer a{color:var(--muted)}
     <article class="newbig reveal">
       <div>
         <h3>🖼️ วิดเจ็ตใช้หน้าตาเดียวกับธีม</h3>
-        <ul class="ticks"><li>ขอบ เงา มุม และลวดลายเหมือนในแอป ไม่ใช่แค่สี</li><li>ใช้ได้กับวิดเจ็ตทั้ง 9 แบบ ทั้งสว่างและมืด</li><li>เลือกธีมให้แต่ละวิดเจ็ตแยกกันได้</li></ul>
+        <ul class="ticks"><li>ขอบ เงา มุม และลวดลายเหมือนในแอป ไม่ใช่แค่สี</li><li>ใช้ได้กับวิดเจ็ตทุกแบบ ทั้งสว่างและมืด</li><li>เลือกธีมให้แต่ละวิดเจ็ตแยกกันได้</li></ul>
       </div>
       <div class="wt"><figure><img src="img/wt-retro.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม เรโทร" width="608" height="544" loading="lazy"><figcaption>เรโทร</figcaption></figure><figure><img src="img/wt-popart.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม ป๊อปอาร์ต" width="608" height="544" loading="lazy"><figcaption>ป๊อปอาร์ต</figcaption></figure><figure><img src="img/wt-cyberpunk.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม ไซเบอร์พังก์" width="608" height="544" loading="lazy"><figcaption>ไซเบอร์พังก์</figcaption></figure><figure><img src="img/wt-vintage.webp" alt="วิดเจ็ตนิสัยวันนี้ในธีม วินเทจ" width="608" height="544" loading="lazy"><figcaption>วินเทจ</figcaption></figure></div>
     </article>
@@ -504,7 +532,7 @@ footer a{color:var(--muted)}
       <p>ยืดหดได้ทุกขนาด เนื้อหาจัดตัวเองให้พอดีเสมอ แตะเพิ่ม−ลดได้จากหน้าจอเลย ขอบ เงา และลวดลายเปลี่ยนตามธีมที่เลือก</p>
     </div>
 
-    <div class="wsub reveal"><h3>มาตรฐาน · พร้อมใช้ 8 แบบ</h3><p>เลือกสีหลักและโหมดสว่าง/มืดได้</p></div>
+    <div class="wsub reveal"><h3>มาตรฐาน · พร้อมใช้ 12 แบบ</h3><p>เลือกสีหลักและโหมดสว่าง/มืดได้</p></div>
     <div class="wcards reveal">
       <figure class="wcard"><div class="shot"><img src="img/w-HabitWidget.webp" alt="วิดเจ็ตนิสัยวันนี้ แสดงรายการนิสัยพร้อมความคืบหน้า" width="608" height="544" loading="lazy"></div>
         <figcaption><b>📋 นิสัยวันนี้</b>แตะครึ่งขวาของแถวเพื่อเพิ่ม ครึ่งซ้ายเพื่อลด</figcaption></figure>
@@ -522,6 +550,14 @@ footer a{color:var(--muted)}
         <figcaption><b>⏳ IF กินได้ไหม</b>บอกว่าตอนนี้กินได้หรือห้ามกิน นับถอยหลังสด เปลี่ยนเองเมื่อถึงเวลา</figcaption></figure>
       <figure class="wcard"><div class="shot"><img src="img/w-CalendarWidget.webp" alt="วิดเจ็ตปฏิทินเดือนนี้ สีของวันตามการทำนิสัย จุดวันที่มีนัด และแถบประจำเดือน" width="448" height="544" loading="lazy"></div>
         <figcaption><b>📅 ปฏิทิน</b>สีของวันบอกว่าทำนิสัยได้แค่ไหน จุดคือวันที่มีงาน/นัดหมาย แถบใต้วันคือประจำเดือน เลือกได้ว่าจะโชว์อะไร</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-FocusWidget.webp" alt="วิดเจ็ตจับเวลาโฟกัส มีปุ่มเริ่ม" width="288" height="352" loading="lazy"></div>
+        <figcaption><b>⏱️ โฟกัส</b>กด ▶ เริ่มจับเวลาจากหน้าโฮม วงแหวนนับถอยหลัง</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-BodyWidget.webp" alt="วิดเจ็ตน้ำหนักและการนอน" width="448" height="352" loading="lazy"></div>
+        <figcaption><b>⚖️ น้ำหนัก + 😴 การนอน</b>น้ำหนักล่าสุด BMI นอนเมื่อคืน ค่าเฉลี่ย 7 วัน และกราฟ</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-MoodWidget.webp" alt="วิดเจ็ตอารมณ์ หน้ายิ้ม 5 แบบ" width="448" height="352" loading="lazy"></div>
+        <figcaption><b>😊 อารมณ์</b>แตะหน้ายิ้มเพื่อบันทึกอารมณ์วันนี้</figcaption></figure>
+      <figure class="wcard"><div class="shot"><img src="img/w-QuestWidget.webp" alt="วิดเจ็ตภารกิจวันนี้" width="608" height="352" loading="lazy"></div>
+        <figcaption><b>🎯 ภารกิจ</b>ภารกิจที่รับไว้ ความคืบหน้า และแต้ม 💪</figcaption></figure>
     </div>
 
     <div class="cust">
@@ -615,7 +651,7 @@ footer a{color:var(--muted)}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           ดาวน์โหลด Puna.apk
         </a>
-        <p class="meta">เวอร์ชัน 1.13.0 · 2.0 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
+        <p class="meta">เวอร์ชัน 1.14.0 · 2.2 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
       </div>
       <ol class="steps s4">
         <li><h3>ดาวน์โหลดไฟล์</h3><p>เปิดหน้านี้บนมือถือ แล้วกดปุ่มด้านบน ถ้ามีคำเตือนว่า “ไฟล์อาจเป็นอันตราย” กด “ดาวน์โหลดต่อ” ได้เลย</p></li>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -40 70 190" preserveAspectRatio="xMidYMid meet">
+  <!-- the stream "P" from the app icon (tools/logo/puna-p.svg), without the navy tile: page decoration -->
+  <defs><linearGradient id="l" x1="0" y1="-40" x2="0" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2340D0"/><stop offset="1" stop-color="#0E9A78"/></linearGradient>
+  <linearGradient id="r" x1="0" y1="-40" x2="0" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2C66DA"/><stop offset="1" stop-color="#1BC98B"/></linearGradient></defs>
+  <path d="M30.9 -40 V16 A21.1 21.1 0 0 0 52 37.1 H60 A12.9 12.9 0 0 1 60 62.9 H52 A21.1 21.1 0 0 0 30.9 84 V150" stroke="url(#l)" stroke-width="8.4" fill="none"/>
+  <path d="M39.1 -40 V16 A12.9 12.9 0 0 0 52 28.9 H60 A21.1 21.1 0 0 1 60 71.1 H52 A12.9 12.9 0 0 0 39.1 84 V150" stroke="url(#r)" stroke-width="8.4" fill="none"/>
+</svg>
