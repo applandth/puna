@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F1F4F9; --surface:#FFFFFF; --fg:#0B1428; --muted:#5A6478; --line:#DAE0EA;
+  --bg:#F4F6FA; --surface:#FFFFFF; --fg:#0B1428; --muted:#5B667A; --line:#E3E8EF;
   --accent:#2453D4; --accent-ink:#FFFFFF; --soft:#DEE7FA; --sun:#16B07F; --shell:#1A2C6B;
   --display:"Mitr","IBM Plex Sans Thai",system-ui,sans-serif;
   --body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -157,6 +157,7 @@ section{padding:88px 0}
 @media (max-width:860px){.themes{grid-template-columns:repeat(2,1fr)}}
 .new{background:var(--soft)}
 .newbig{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-bottom:18px}
+.newbig>div{min-width:0}.newbig .shots{align-items:flex-start}
 .newbig h3,.newgrid h3{font-size:1.2rem;margin-bottom:10px}
 .wt{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ic6{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;justify-items:center}.ic6 span{display:block;width:88px;height:88px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(11,20,40,.14)}.ic6 img{width:150%;height:150%;max-width:none;margin:-25%;display:block}
@@ -295,7 +296,7 @@ footer a{color:var(--muted)}
         </a>
         <a class="btn btn-ghost" href="#download" data-ios>🍎 iPhone เร็ว ๆ นี้</a>
       </div>
-      <p class="meta">เวอร์ชัน 1.14.0 · ขนาด 2.2 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
+      <p class="meta">เวอร์ชัน 1.15.0 · ขนาด 2.2 MB · Android 8.0 ขึ้นไป · iPhone เร็ว ๆ นี้</p>
     </div>
     <div class="hero-art">
       <div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้ของแอป Puna แสดงนิสัยที่ต้องทำ ตารางงาน และความคืบหน้าวันนี้" width="390" height="844" fetchpriority="high"></div>
@@ -320,8 +321,15 @@ footer a{color:var(--muted)}
     <div class="head reveal">
       <span class="eyebrow">🆕 มีอะไรใหม่</span>
       <h2>ของใหม่ใน Puna</h2>
-      <p>เพิ่มเข้ามาในเวอร์ชัน 1.5–1.14 (ธันวาคม 2569)</p>
+      <p>เพิ่มเข้ามาในเวอร์ชัน 1.5–1.15 (ธันวาคม 2569)</p>
     </div>
+    <article class="newbig reveal">
+      <div>
+        <h3>หน้าตาใหม่ อ่านง่ายขึ้น (1.15)</h3>
+        <ul class="ticks"><li>หัวข้อหน้าใหญ่และหนา เห็นทันทีว่าอยู่หน้าไหน</li><li>ธีม Puna ไม่มีอีโมจินำหน้าข้อความ ดูเรียบร้อยขึ้น</li><li>ปุ่ม ＋ และวันที่เลือกเป็นสีเข้ม หาง่าย</li><li>มุมการ์ดโค้งขึ้น สีพื้นหลังและเส้นแบ่งอ่อนลง</li><li>แก้: เปลี่ยนธีมแล้วปุ่ม "✓ วันนี้ทำได้" บนวิดเจ็ต IF ไม่หายอีก</li></ul>
+      </div>
+      <div class="shots two"><div class="phone"><img src="img/screen-today.webp" alt="หน้าวันนี้แบบใหม่ หัวข้อใหญ่ ปุ่มบวกสีเข้ม" width="390" height="844" loading="lazy"></div><div class="phone"><img src="img/screen-cal.webp" alt="หน้าปฏิทินแบบใหม่" width="390" height="844" loading="lazy"></div></div>
+    </article>
     <article class="newbig reveal">
       <div>
         <h3>🧩 วิดเจ็ตใหม่ 4 แบบ (1.14)</h3>
@@ -651,7 +659,7 @@ footer a{color:var(--muted)}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           ดาวน์โหลด Puna.apk
         </a>
-        <p class="meta">เวอร์ชัน 1.14.0 · 2.2 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
+        <p class="meta">เวอร์ชัน 1.15.0 · 2.2 MB · Android 8.0 ขึ้นไป · ทุกยี่ห้อ</p>
       </div>
       <ol class="steps s4">
         <li><h3>ดาวน์โหลดไฟล์</h3><p>เปิดหน้านี้บนมือถือ แล้วกดปุ่มด้านบน ถ้ามีคำเตือนว่า “ไฟล์อาจเป็นอันตราย” กด “ดาวน์โหลดต่อ” ได้เลย</p></li>
